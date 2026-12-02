@@ -1,4 +1,6 @@
-![Atlas de Cónicas Rotadas](./banner.svg)
+<div align="center">
+  <img src="./banner.svg" alt="Atlas de Cónicas Rotadas" width="100%"/>
+</div>
 
 [![Quarto](https://img.shields.io/badge/Quarto-75AADB?style=flat&logo=quarto&logoColor=white)](#)
 [![R](https://img.shields.io/badge/R-276DC3?style=flat&logo=r&logoColor=white)](#)
