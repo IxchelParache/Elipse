@@ -32,3 +32,11 @@
   <text x="400" y="105" font-family="Segoe UI, Roboto, sans-serif" font-size="34" font-weight="700" fill="#f8fafc" text-anchor="middle" letter-spacing="1">
     Atlas de Cónicas Rotadas
   </text>
+  <text x="400" y="140" font-family="Consolas, monospace" font-size="16" fill="#93c5fd" text-anchor="middle">
+    13x² + 10xy + 13y² − 72 = 0
+  </text>
+</svg>
+  
+  <text x="400" y="105" font-family="Segoe UI, Roboto, sans-serif" font-size="34" font-weight="700" fill="#f8fafc" text-anchor="middle" letter-spacing="1">
+    Atlas de Cónicas Rotadas
+  </text>
