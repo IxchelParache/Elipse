@@ -1,4 +1,4 @@
-# Atlas de Cónicas Rotadas
+![Atlas de Cónicas Rotadas](./banner.svg)
 
 [![Quarto](https://img.shields.io/badge/Quarto-75AADB?style=flat&logo=quarto&logoColor=white)](#)
 [![R](https://img.shields.io/badge/R-276DC3?style=flat&logo=r&logoColor=white)](#)
