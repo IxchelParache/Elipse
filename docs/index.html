@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Atlas de cónicas rotadas</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -40,12 +49,19 @@
       text-decoration: none;
       border-radius: 6px;
     }
+    .btn-conclusiones {
+      padding: 8px 14px;
+      background: #0f766e;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+    }
     .formula-box {
       background: #f8fafc;
       border-left: 4px solid #7c3aed;
       padding: 10px 14px;
       margin: 14px 0;
-      font-family: "Cambria Math", Georgia, serif;
+      overflow-x: auto;
     }
     pre {
       background: #0f172a;
@@ -71,8 +87,8 @@
   </style>
 </head>
 <body>
-<div style="text-align: center; margin-bottom: 16px;">
-   <img src="./banner.svg" alt="Atlas de Cónicas Rotadas" style="width: 100%; max-width: 900px; border-radius: 8px;">
+  <div style="text-align: center; margin-bottom: 16px;">
+    <img src="./banner.svg" alt="Atlas de Cónicas Rotadas" style="width: 100%; max-width: 900px; border-radius: 8px;">
   </div>
 
   <p style="text-align: center;">
@@ -80,20 +96,20 @@
   </p>
 
   <p style="text-align: center; font-size: 1.15em;">
-    <strong>Ecuación de la elipse:</strong> $$13x² + 10xy + 13y² − 72 = 0$$
+    <strong>Ecuación de la elipse:</strong> $$13x^2 + 10xy + 13y^2 - 72 = 0$$
   </p>
 
   <div class="nav-bar">
     <a href="./index.html" class="btn-inicio">Inicio (index.html)</a>
     <a href="./Elipse.html" class="btn-siguiente">Visualización de la elipse (Elipse.html)</a>
-     <a href="./conclusiones.html">Conclusiones y Referencias</a>
+    <a href="./conclusiones.html" class="btn-conclusiones">Conclusiones y Referencias</a>
   </div>
 
   <h2>Objetivo</h2>
   <p>Analizar la cónica: <strong>clasificarla</strong>, <strong>eliminar el término</strong> mediante una rotación de ejes, obtener su <strong>forma canónica</strong> y sus <strong>elementos</strong>, <strong>visualizarla</strong> en 2D y 3D, <strong>comprobar</strong> su definición como lugar geométrico, <strong>estimar un área</strong> con el método de Monte Carlo y <strong>publicar</strong> todo en un sitio web de Quarto en GitHub Pages.</p>
 
   <h2>Clasificación y ángulo de rotación</h2>
-  <p>En nuestra ecuación <strong>$$13x² + 10xy + 13y² - 72 = 0$$</strong>, identificamos que <strong>A = 13</strong>, <strong>B = 10</strong> y <strong>C = 13</strong>. Como <strong>A = C</strong> y <strong>B ≠ 0</strong>, nos encontramos en el caso <strong>A = C</strong>. Nuestra estrategia consiste en rotar los ejes un ángulo <strong>θ = π/4 rad (45°)</strong> para eliminar el término cruzado <strong>xy</strong> y llevar la ecuación a su forma canónica en las coordenadas <strong>(u, v)</strong>.</p>
+  <p>En nuestra ecuación $13x^2 + 10xy + 13y^2 - 72 = 0$, identificamos que $A = 13$, $B = 10$ y $C = 13$. Como $A = C$ y $B \neq 0$, nos encontramos en el caso $A = C$. Nuestra estrategia consiste en rotar los ejes un ángulo $\theta = \frac{\pi}{4}\text{ rad}$ ($45^\circ$) para eliminar el término cruzado $xy$ y llevar la ecuación a su forma canónica en las coordenadas $(u, v)$.</p>
 
   <pre><code>import sympy as sp
 from funciones import coeficientes, clasificar_conica, angulo_rotacion
@@ -146,7 +162,7 @@ print("Pruebas con 3 cónicas externas pasaron correctamente.")</code></pre>
   <h2>Análisis algebraico</h2>
 
   <h3>Clasificación y ángulo de rotación</h3>
-  <p>En nuestra ecuación <strong>13x² + 10xy + 13y² - 72 = 0</strong>, tenemos <strong>A = 13</strong>, <strong>B = 10</strong> y <strong>C = 13</strong>, por lo que se cumple el caso <strong>A = C</strong> con <strong>B ≠ 0</strong>. Como el denominador de <strong>tan(2θ) = B / (A - C)</strong> se anula cuando <strong>A = C</strong>, la rotación de <strong>2θ = π/2 rad (90°)</strong> elimina el término cruzado <strong>xy</strong>, dando un ángulo <strong>θ = π/4 rad (45°)</strong>. Conservamos el valor simbólico exacto con SymPy y recurrimos a evaluaciones numéricas solo cuando hace falta.</p>
+  <p>En nuestra ecuación $13x^2 + 10xy + 13y^2 - 72 = 0$, tenemos $A = 13$, $B = 10$ y $C = 13$, por lo que se cumple el caso $A = C$ con $B \neq 0$. Como el denominador de $\tan(2\theta) = \frac{B}{A - C}$ se anula cuando $A = C$, la rotación de $2\theta = \frac{\pi}{2}\text{ rad}$ ($90^\circ$) elimina el término cruzado $xy$, dando un ángulo $\theta = \frac{\pi}{4}\text{ rad}$ ($45^\circ$). Conservamos el valor simbólico exacto con SymPy y recurrimos a evaluaciones numéricas solo cuando hace falta.</p>
 
   <pre><code>import sympy as sp
 from funciones import coeficientes, clasificar_conica, angulo_rotacion
@@ -164,9 +180,11 @@ print("Tipo:", tipo)
 print("Ángulo theta (rad):", theta)
 print("Ángulo theta (grados):", sp.simplify(sp.deg(theta)))</code></pre>
 
-  <h3>Rotación de ejes y forma canónica en (u, v)</h3>
-  <p>Sustituimos las coordenadas <strong>(x, y)</strong> en términos de las coordenadas rotadas <strong>(u, v)</strong> mediante las ecuaciones de rotación con <strong>θ = π/4</strong> para eliminar el producto <strong>xy</strong> y llevar la cónica a su forma canónica en <strong>(u, v)</strong>:</p>
-  <div class="formula-box">x = u·cos(θ) − v·sin(θ), &nbsp;&nbsp;&nbsp; y = u·sin(θ) + v·cos(θ)</div>
+  <h3>Rotación de ejes y forma canónica en $(u, v)$</h3>
+  <p>Sustituimos las coordenadas $(x, y)$ en términos de las coordenadas rotadas $(u, v)$ mediante las ecuaciones de rotación con $\theta = \frac{\pi}{4}$ para eliminar el producto $xy$ y llevar la cónica a su forma canónica en $(u, v)$:</p>
+  <div class="formula-box">
+    $$x = u\cos\theta - v\sin\theta, \qquad y = u\sin\theta + v\cos\theta$$
+  </div>
 
   <pre><code>x_rot = u * sp.cos(theta) - v * sp.sin(theta)
 y_rot = u * sp.sin(theta) + v * sp.cos(theta)
@@ -180,11 +198,13 @@ print("Ecuación rotada en (u, v):", ec_expandida)
 forma_canonica_uv = sp.Eq(u**2 / 4 + v**2 / 9, 1)
 print("Forma canónica en (u, v):", forma_canonica_uv)</code></pre>
 
-  <p>Al dividir <strong>18u² + 8v² = 72</strong> entre <strong>72</strong>, obtenemos la forma canónica en <strong>(u, v)</strong>:</p>
-  <div class="formula-box">u² / 4 + v² / 9 = 1</div>
+  <p>Al dividir $18u^2 + 8v^2 = 72$ entre $72$, obtenemos la forma canónica en $(u, v)$:</p>
+  <div class="formula-box">
+    $$\frac{u^2}{4} + \frac{v^2}{9} = 1$$
+  </div>
 
-  <h3>Elementos de la cónica en (u, v) y en (x, y)</h3>
-  <p>Como el denominador mayor está bajo <strong>v²</strong> (<strong>a² = 9 ⇒ a = 3</strong>) y el menor bajo <strong>u²</strong> (<strong>b² = 4 ⇒ b = 2</strong>), el eje mayor (eje focal) en coordenadas <strong>(u, v)</strong> coincide con el eje <strong>v</strong> (<strong>u = 0</strong>), y la distancia focal es <strong>c = √(a² − b²) = √5</strong>.</p>
+  <h3>Elementos de la cónica en $(u, v)$ y en $(x, y)$</h3>
+  <p>Como el denominador mayor está bajo $v^2$ ($a^2 = 9 \Rightarrow a = 3$) y el menor bajo $u^2$ ($b^2 = 4 \Rightarrow b = 2$), el eje mayor (eje focal) en coordenadas $(u, v)$ coincide con el eje $v$ ($u = 0$), y la distancia focal es $c = \sqrt{a^2 - b^2} = \sqrt{5}$.</p>
 
   <pre><code>a = sp.Integer(3)
 b = sp.Integer(2)
@@ -221,46 +241,46 @@ print("Eje focal en (x, y): x - y =", eje_focal_xy)</code></pre>
     <thead>
       <tr>
         <th>Elemento</th>
-        <th>En coordenadas (u, v)</th>
-        <th>En coordenadas (x, y)</th>
+        <th>En coordenadas $(u, v)$</th>
+        <th>En coordenadas $(x, y)$</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td>Centro</td>
-        <td>(0, 0)</td>
-        <td>(0, 0)</td>
+        <td>$(0, 0)$</td>
+        <td>$(0, 0)$</td>
       </tr>
       <tr>
         <td>Vértices</td>
-        <td>(0, −3) y (0, 3)</td>
-        <td>(−3√2 / 2, −3√2 / 2) y (3√2 / 2, 3√2 / 2)</td>
+        <td>$(0, -3)$ y $(0, 3)$</td>
+        <td>$\left(-\frac{3\sqrt{2}}{2}, -\frac{3\sqrt{2}}{2}\right)$ y $\left(\frac{3\sqrt{2}}{2}, \frac{3\sqrt{2}}{2}\right)$</td>
       </tr>
       <tr>
         <td>Covértices</td>
-        <td>(−2, 0) y (2, 0)</td>
-        <td>(−√2, √2) y (√2, −√2)</td>
+        <td>$(-2, 0)$ y $(2, 0)$</td>
+        <td>$(-\sqrt{2}, \sqrt{2})$ y $(\sqrt{2}, -\sqrt{2})$</td>
       </tr>
       <tr>
         <td>Focos</td>
-        <td>(0, −√5) y (0, √5)</td>
-        <td>(−√10 / 2, −√10 / 2) y (√10 / 2, √10 / 2)</td>
+        <td>$(0, -\sqrt{5})$ y $(0, \sqrt{5})$</td>
+        <td>$\left(-\frac{\sqrt{10}}{2}, -\frac{\sqrt{10}}{2}\right)$ y $\left(\frac{\sqrt{10}}{2}, \frac{\sqrt{10}}{2}\right)$</td>
       </tr>
       <tr>
         <td>Excentricidad</td>
-        <td>e = √5 / 3</td>
-        <td>e = √5 / 3</td>
+        <td>$e = \frac{\sqrt{5}}{3}$</td>
+        <td>$e = \frac{\sqrt{5}}{3}$</td>
       </tr>
       <tr>
         <td>Eje focal</td>
-        <td>Recta u = 0</td>
-        <td>Recta x − y = 0 (es decir, y = −x)</td>
+        <td>Recta $u = 0$</td>
+        <td>Recta $x - y = 0$ (es decir, $y = x$)</td>
       </tr>
     </tbody>
   </table>
 
   <h3>Comprobación numérica</h3>
-  <p>Comprobamos que los vértices y covértices obtenidos satisfacen tanto la forma canónica en <strong>(u, v)</strong> como la ecuación original en <strong>(x, y)</strong> al sustituirlos con SymPy.</p>
+  <p>Comprobamos que los vértices y covértices obtenidos satisfacen tanto la forma canónica en $(u, v)$ como la ecuación original en $(x, y)$ al sustituirlos con SymPy.</p>
 
   <pre><code>puntos_a_probar_xy = vertices_xy + covertices_xy
 for px, py in puntos_a_probar_xy:
@@ -270,6 +290,7 @@ for px, py in puntos_a_probar_xy:
   <div class="nav-bar">
     <a href="./index.html" class="btn-inicio">Inicio</a>
     <a href="./Elipse.html" class="btn-siguiente">Siguiente: Visualización de la Elipse</a>
+    <a href="./conclusiones.html" class="btn-conclusiones">Conclusiones y Referencias</a>
   </div>
 </body>
 </html>
