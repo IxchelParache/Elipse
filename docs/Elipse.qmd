@@ -1,0 +1,243 @@
+---
+title: "Proyecto integrador: atlas de cónicas rotadas"
+author: "Arantza Castillo y Ixchel Parache"
+format: html
+editor: visual
+engine: knitr
+html:
+    theme: cosmo
+    toc: true
+    toc-location: right
+    code-fold: true
+    smooth-scroll: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup-reticulate
+#| include: false
+library(reticulate)
+py_require(c("numpy", "sympy", "matplotlib", "plotly"))
+```
+
+## **VISUALIZACIÓN 2D**
+
+Partimos de la ecuación general de segundo grado:
+
+$13x^2 + 10xy + 13y^2 - 72 = 0$
+
+Al rotar los ejes un ángulo $\theta = \frac{\pi}{4}$, la cónica corresponde a una elipse centrada en el origen cuya forma canónica en las coordenadas rotadas $(u, v)$ es:
+
+$\frac{u^2}{4} + \frac{v^2}{9} = 1$
+
+De aquí obtenemos semieje mayor $a = 3$**,** semieje menor $b = 2$ y distancia focal $c = \sqrt{a^2 - b^2} = \sqrt{5}$. Parametrizamos la elipse en $(u, v)$ mediante $u(t) = 2\cos(t)$ y $v(t) = 3\sin(t)$ con $t \in [0, 2\pi]$, y transformamos cada punto a las coordenadas originales $(x, y)$.
+
+En la \_ se observa la curva rotada junto con los ejes originales, los ejes rotados ($u$ y $v$) y sus elementos notables (centro, vértices, covértices y focos).
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 2 * np.pi, 400)
+a, b = 3.0, 2.0
+u_vals = b * np.cos(t)
+v_vals = a * np.sin(t)
+
+theta = np.pi / 4
+x_vals = u_vals * np.cos(theta) - v_vals * np.sin(theta)
+y_vals = u_vals * np.sin(theta) + v_vals * np.cos(theta)
+
+fig, ax = plt.subplots(figsize=(7, 7))
+ax.plot(x_vals, y_vals, color="navy", lw=2.2, label=r"$13x^2 + 10xy + 13y^2 - 72 = 0$")
+
+ax.axhline(0, color="gray", lw=0.8, ls="--")
+ax.axvline(0, color="gray", lw=0.8, ls="--")
+rango = np.linspace(-3.5, 3.5, 100)
+ax.plot(rango, rango, color="green", ls=":", lw=1.4, label=r"Eje $u$ ($y = x$)")
+ax.plot(rango, -rango, color="purple", ls=":", lw=1.4, label=r"Eje focal $v$ ($y = -x$)")
+
+s2 = np.sqrt(2)
+s10 = np.sqrt(10)
+
+ax.scatter([0], [0], color="black", s=50, zorder=5, label="Centro $(0, 0)$")
+ax.scatter([-1.5 * s2, 1.5 * s2], [1.5 * s2, -1.5 * s2], color="red", s=60, zorder=5, label="Vértices")
+ax.scatter([s2, -s2], [s2, -s2], color="orange", s=60, zorder=5, label="Covértices")
+ax.scatter([-0.5 * s10, 0.5 * s10], [0.5 * s10, -0.5 * s10], color="magenta", marker="X", s=85, zorder=5, label="Focos")
+
+ax.set_aspect("equal")
+ax.set_xlim(-3.5, 3.5)
+ax.set_ylim(-3.5, 3.5)
+ax.set_title(r"Elipse Rotada ($\theta = \pi/4$) y sus Elementos")
+ax.set_xlabel("$x$")
+ax.set_ylabel("$y$")
+ax.grid(True, alpha=0.3)
+ax.legend(loc="upper right", fontsize=8.5)
+plt.show()
+```
+
+## **COMPROBACIÓN CON MATRIZ DE ROTACIÓN**
+
+Las ecuaciones de rotación de ejes equivalen al producto de la matriz de rotación $R(\theta)$ por el vector de coordenadas $(u, v)^T$:
+
+$\begin{pmatrix} x \\ y \end{pmatrix} = R(\theta)\begin{pmatrix} u \\ v \end{pmatrix} = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} \begin{pmatrix} u \\ v \end{pmatrix} = \begin{pmatrix} u\cos\theta - v\sin\theta \\ u\sin\theta + v\cos\theta \end{pmatrix}$
+
+**Estrategia para el ángulo:** Como los coeficientes cumplen $A = 13$ y $C = 13$ (es decir, $A = C$), la condición $\cot(2\theta) = \frac{A - C}{B} = 0$ conduce directamente a $\theta = \frac{\pi}{4}$, eliminando el término cruzado $10xy$.
+
+```{python}
+import sympy as sp
+
+u_sym, v_sym = sp.symbols("u v", real=True)
+th_sym = sp.pi / 4
+
+R_sym = sp.Matrix([
+    [sp.cos(th_sym), -sp.sin(th_sym)],
+    [sp.sin(th_sym),  sp.cos(th_sym)]
+])
+vec_uv = sp.Matrix([u_sym, v_sym])
+vec_xy = R_sym * vec_uv
+
+print("Producto matricial R(pi/4) * [u, v]^T:")
+sp.pprint(vec_xy)
+
+R_num = np.array([
+    [np.cos(theta), -np.sin(theta)],
+    [np.sin(theta),  np.cos(theta)]
+])
+
+puntos_uv = np.vstack([u_vals, v_vals])
+puntos_xy = R_num @ puntos_uv
+x_num, y_num = puntos_xy[0], puntos_xy[1]
+
+residuos = 13 * x_num**2 + 10 * x_num * y_num + 13 * y_num**2 - 72
+error_maximo = np.max(np.abs(residuos))
+
+print(f"\nError numérico máximo: {error_maximo:.2e}")
+assert np.allclose(residuos, 0)
+
+F1 = np.array([-np.sqrt(10) / 2,  np.sqrt(10) / 2])
+F2 = np.array([ np.sqrt(10) / 2, -np.sqrt(10) / 2])
+
+puntos = np.column_stack([x_num, y_num])
+dist_F1 = np.linalg.norm(puntos - F1, axis=1)
+dist_F2 = np.linalg.norm(puntos - F2, axis=1)
+suma_distancias = dist_F1 + dist_F2
+
+print(f"Desviación máxima respecto a 2a = 6: {np.max(np.abs(suma_distancias - 6.0)):.2e}")
+assert np.allclose(suma_distancias, 6.0)
+```
+
+## **COMPROBACIÓN COMO LUGAR GEOMÉTRICO**
+
+Por definición, una elipse es el lugar geométrico de los puntos $P(x, y)$ cuya suma de distancias a los focos $F_1$ y $F_2$ es constante e igual a $2a$:
+
+$d(P, F_1) + d(P, F_2) = 2a = 2(3) = 6$
+
+```{python}
+F1 = np.array([-np.sqrt(10) / 2,  np.sqrt(10) / 2])
+F2 = np.array([ np.sqrt(10) / 2, -np.sqrt(10) / 2])
+
+puntos = np.column_stack([x_num, y_num])
+dist_F1 = np.linalg.norm(puntos - F1, axis=1)
+dist_F2 = np.linalg.norm(puntos - F2, axis=1)
+suma_distancias = dist_F1 + dist_F2
+
+print(f"Suma mínima:  {np.min(suma_distancias):.10f}")
+print(f"Suma máxima:  {np.max(suma_distancias):.10f}")
+print(f"Error vs 6.0: {np.max(np.abs(suma_distancias - 6.0)):.2e}")
+
+assert np.allclose(suma_distancias, 6.0)
+```
+
+## **ÁREA CON EL MÉTODO DE MONTE CARLO**
+
+El área exacta de una elipse con semiejes $a = 3$ y $b = 2$ es:
+
+$A_{\text{exacta}} = \pi \cdot a \cdot b = \pi(3)(2) = 6\pi \approx 18.849556$
+
+Consideramos la región cuadrada $[-3, 3] \times [-3, 3]$ de área $A_{\text{caja}} = 36$, que contiene por completo a la elipse, y lanzamos $N = 100\,000$ puntos aleatorios con semilla fija (`seed = 42`). En la \@fig-montecarlo se muestra la convergencia de la estimación hacia el valor exacto.
+
+```{python}
+rng = np.random.default_rng(seed=42)
+N_total = 100_000
+limite = 3.0
+area_caja = (2 * limite)**2
+area_exacta = 6 * np.pi
+
+rx = rng.uniform(-limite, limite, N_total)
+ry = rng.uniform(-limite, limite, N_total)
+dentro = (13 * rx**2 + 10 * rx * ry + 13 * ry**2) <= 72
+
+n_pasos = np.arange(1, N_total + 1)
+area_estimada = area_caja * (np.cumsum(dentro) / n_pasos)
+error_relativo = np.abs(area_estimada[-1] - area_exacta) / area_exacta * 100
+
+print(f"Área exacta (6*pi):               {area_exacta:.6f}")
+print(f"Área estimada (N = {N_total:,}):   {area_estimada[-1]:.6f}")
+print(f"Error relativo final:             {error_relativo:.4f}%")
+
+fig, ax = plt.subplots(figsize=(8, 4.5))
+ax.plot(n_pasos, area_estimada, color="teal", lw=1.5, label="Estimación Monte Carlo")
+ax.axhline(area_exacta, color="red", ls="--", lw=1.5, label=rf"Área exacta ($6\pi \approx {area_exacta:.4f}$)")
+ax.set_xscale("log")
+ax.set_title("Convergencia del Área de la Elipse por Método de Monte Carlo")
+ax.set_xlabel("Número de puntos aleatorios ($N$)")
+ax.set_ylabel("Área estimada")
+ax.grid(True, alpha=0.3)
+ax.legend()
+plt.show()
+```
+
+## **VISUALIZACIÓN 3D INTERACTIVA CON PLOTLY**
+
+```{python}
+import plotly.graph_objects as go
+
+t = np.linspace(0, 2 * np.pi, 300)
+theta = np.pi / 4
+u_vals = 2.0 * np.cos(t)
+v_vals = 3.0 * np.sin(t)
+x_elipse = u_vals * np.cos(theta) - v_vals * np.sin(theta)
+y_elipse = u_vals * np.sin(theta) + v_vals * np.cos(theta)
+
+grid = np.linspace(-3.5, 3.5, 90)
+X, Y = np.meshgrid(grid, grid)
+Z = 13 * X**2 + 10 * X * Y + 13 * Y**2 - 72
+
+fig3d = go.Figure()
+
+fig3d.add_trace(go.Surface(
+    x=X, y=Y, z=Z,
+    colorscale="Viridis",
+    opacity=0.8,
+    name="Superficie z = f(x, y)"
+))
+
+fig3d.add_trace(go.Surface(
+    x=X, y=Y, z=np.zeros_like(Z),
+    colorscale=[[0, "lightgray"], [1, "lightgray"]],
+    showscale=False,
+    opacity=0.4,
+    name="Plano z = 0"
+))
+
+fig3d.add_trace(go.Scatter3d(
+    x=x_elipse, y=y_elipse, z=np.zeros_like(x_elipse),
+    mode="lines",
+    line=dict(color="red", width=6),
+    name="Curva de nivel z = 0"
+))
+
+fig3d.update_layout(
+    title="Elipse Rotada como Curva de Nivel z = 0 de f(x, y) = 13x² + 10xy + 13y² - 72",
+    scene=dict(
+        xaxis_title="x",
+        yaxis_title="y",
+        zaxis_title="z"
+    ),
+    margin=dict(l=0, r=0, b=0, t=40)
+)
+fig3d.show()
+```

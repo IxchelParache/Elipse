@@ -1,0 +1,172 @@
+---
+title: "Atlas de conicas rotadas"
+format: html
+editor: visual
+Autores: "Arantza Castillo y Ixchel Parache"
+---
+
+## Objetivo
+
+Analizar la cónica: **clasificarla**, **eliminar el término** mediante una rotación de ejes, obtener su **forma canónica** y sus **elementos**, **visualizarla** en 2D y 3D, **comprobar** su definición como lugar geométrico, **estimar un área** con el método de Monte Carlo y **publicar** todo en un sitio web de Quarto en GitHub Pages.
+
+## Clasificación y ángulo de rotación
+
+En nuestra ecuación $13x^2 + 10xy + 13y^2 - 72 = 0$, identificamos que $A = 13$, $B = 10$ y $C = 13$. Como $A = C$ y $B \neq 0$, nos encontramos en el caso $A = C$. Nuestra estrategia consiste en rotar los ejes un ángulo $\theta = \frac{\pi}{4}\text{ rad}$ ($45^\circ$) para eliminar el término cruzado $xy$ y llevar la ecuación a su forma canónica en las coordenadas $(u, v)$.
+
+```{python}
+import sympy as sp
+from funciones import coeficientes, clasificar_conica, angulo_rotacion
+
+x, y, u, v = sp.symbols("x y u v", real=True)
+ec_original = 13*x**2 + 10*x*y + 13*y**2 - 72
+
+A, B, C, D, E, F = coeficientes(ec_original)
+tipo = clasificar_conica(A, B, C)
+theta = angulo_rotacion(A, B, C)
+
+print("Tipo:", tipo)
+print("Ángulo (rad):", theta, "| Grados:", sp.deg(theta))
+```
+
+## Pruebas con `assert`
+
+```{python}
+import numpy as np
+import sympy as sp
+from funciones import (
+    coeficientes,
+    clasificar_conica,
+    angulo_rotacion,
+    matriz_rotacion,
+)
+
+x, y = sp.symbols("x y", real=True)
+
+# Prueba 1 (externa): elipse sencilla 4x^2 + 9y^2 - 36 = 0 (sin rotación)
+ec_prueba_1 = 4*x**2 + 9*y**2 - 36
+assert coeficientes(ec_prueba_1) == [4, 0, 9, 0, 0, -36]
+assert clasificar_conica(4, 0, 9) == "elipse"
+assert angulo_rotacion(4, 0, 9) == 0
+
+# Prueba 2 (externa): parábola x^2 - 4y = 0 (discriminante = 0, sin rotación)
+ec_prueba_2 = x**2 - 4*y
+assert coeficientes(ec_prueba_2) == [1, 0, 0, 0, -4, 0]
+assert clasificar_conica(1, 0, 0) == "parábola"
+assert angulo_rotacion(1, 0, 0) == 0
+
+# Prueba 3 (externa): hipérbola xy - 4 = 0 (con término xy y A == C -> pi/4 rad)
+ec_prueba_3 = x*y - 4
+assert coeficientes(ec_prueba_3) == [0, 1, 0, 0, 0, -4]
+assert clasificar_conica(0, 1, 0) == "hipérbola"
+assert angulo_rotacion(0, 1, 0) == sp.pi / 4
+
+# Comprobación extra de matriz_rotacion() en theta = 0
+assert np.allclose(matriz_rotacion(0), np.eye(2))
+
+print("Pruebas con 3 cónicas externas pasaron correctamente.")
+```
+
+## Análisis algebraico
+
+### Clasificación y ángulo de rotación
+
+En nuestra ecuación $13x^2 + 10xy + 13y^2 - 72 = 0$ , tenemos $A = 13$, $B = 10$ y $C = 13$, por lo que se cumple el caso $A = C$ con $B \neq 0$. Como el denominador de $\tan(2\theta) = \frac{B}{A - C}$ se anula cuando $A = C$, la rotación de $2\theta = \frac{\pi}{2}\text{ rad}$ ($90^\circ$) elimina el término cruzado $xy$, dando un ángulo $\theta = \frac{\pi}{4}\text{ rad}$ ($45^\circ$). Conservamos el valor simbólico exacto con SymPy y recurrimos a evaluaciones numéricas solo cuando hace falta.
+
+```{python}
+import sympy as sp
+from funciones import coeficientes, clasificar_conica, angulo_rotacion
+
+x, y, u, v = sp.symbols("x y u v", real=True)
+
+ec_original = 13*x**2 + 10*x*y + 13*y**2 - 72
+
+A, B, C, D, E, F = coeficientes(ec_original)
+tipo = clasificar_conica(A, B, C)
+theta = angulo_rotacion(A, B, C)
+
+print("Coeficientes (A, B, C, D, E, F):", (A, B, C, D, E, F))
+print("Tipo:", tipo)
+print("Ángulo theta (rad):", theta)
+print("Ángulo theta (grados):", sp.simplify(sp.deg(theta)))
+```
+
+### Rotación de ejes y forma canónica en $(u, v)$
+
+Sustituimos las coordenadas $(x, y)$ en términos de las coordenadas rotadas $(u, v)$ mediante las ecuaciones de rotación con $\theta = \frac{\pi}{4}$ para eliminar el producto $xy$ y llevar la cónica a su forma canónica en $(u, v)$:
+
+$$x = u\cos\theta - v\sin\theta, \qquad y = u\sin\theta + v\cos\theta$$
+
+```{python}
+x_rot = u * sp.cos(theta) - v * sp.sin(theta)
+y_rot = u * sp.sin(theta) + v * sp.cos(theta)
+
+ec_rotada = sp.simplify(ec_original.subs({x: x_rot, y: y_rot}))
+ec_expandida = sp.expand(ec_rotada)
+
+print("Ecuación rotada en (u, v):", ec_expandida)
+
+# Forma canónica: 18*u**2 + 8*v**2 = 72 -> u**2/4 + v**2/9 = 1
+forma_canonica_uv = sp.Eq(u**2 / 4 + v**2 / 9, 1)
+print("Forma canónica en (u, v):", forma_canonica_uv)
+```
+
+Al dividir $18u^2 + 8v^2 = 72$ entre $72$, obtenemos la forma canónica en $(u, v)$:
+
+$$\frac{u^2}{4} + \frac{v^2}{9} = 1$$
+
+### Elementos de la cónica en $(u, v)$ y en $(x, y)$
+
+Como el denominador mayor está bajo $v^2$ ($a^2 = 9 \implies a = 3$) y el menor bajo $u^2$ ($b^2 = 4 \implies b = 2$), el eje mayor (eje focal) en coordenadas $(u, v)$ coincide con el eje $v$ ($u = 0$), y la distancia focal es $c = \sqrt{a^2 - b^2} = \sqrt{5}$.
+
+```{python}
+a = sp.Integer(3)
+b = sp.Integer(2)
+c = sp.sqrt(a**2 - b**2)
+excentricidad = sp.simplify(c / a)
+
+centro_uv = (sp.Integer(0), sp.Integer(0))
+vertices_uv = [(sp.Integer(0), -a), (sp.Integer(0), a)]
+covertices_uv = [(-b, sp.Integer(0)), (b, sp.Integer(0))]
+focos_uv = [(sp.Integer(0), -c), (sp.Integer(0), c)]
+
+def a_xy(pu, pv):
+    return (
+        sp.simplify(x_rot.subs({u: pu, v: pv})),
+        sp.simplify(y_rot.subs({u: pu, v: pv}))
+    )
+
+centro_xy = a_xy(*centro_uv)
+vertices_xy = [a_xy(pu, pv) for pu, pv in vertices_uv]
+covertices_xy = [a_xy(pu, pv) for pu, pv in covertices_uv]
+focos_xy = [a_xy(pu, pv) for pu, pv in focos_uv]
+
+# Ecuación del eje focal (u = 0) en coordenadas (x, y)
+eje_focal_xy = sp.simplify(x_rot.subs({u: 0}) - y_rot.subs({u: 0}))
+
+print("Centro en (u, v):", centro_uv, "| en (x, y):", centro_xy)
+print("Vértices en (u, v):", vertices_uv, "| en (x, y):", vertices_xy)
+print("Covértices en (u, v):", covertices_uv, "| en (x, y):", covertices_xy)
+print("Focos en (u, v):", focos_uv, "| en (x, y):", focos_xy)
+print("Excentricidad:", excentricidad)
+print("Eje focal en (x, y): x - y =", eje_focal_xy)
+```
+
+| Elemento | En coordenadas $(u, v)$ | En coordenadas $(x, y)$ |
+|:---|:---|:---|
+| Centro | $(0, 0)$ | $(0, 0)$ |
+| Vértices | $(0, -3)$ y $(0, 3)$ | $\left(-\frac{3\sqrt{2}}{2}, -\frac{3\sqrt{2}}{2}\right)$ y $\left(\frac{3\sqrt{2}}{2}, \frac{3\sqrt{2}}{2}\right)$ |
+| Covértices | $(-2, 0)$ y $(2, 0)$ | $\left(-\sqrt{2}, \sqrt{2}\right)$ y $\left(\sqrt{2}, -\sqrt{2}\right)$ |
+| Focos | $(0, -\sqrt{5})$ y $(0, \sqrt{5})$ | $\left(-\frac{\sqrt{10}}{2}, -\frac{\sqrt{10}}{2}\right)$ y $\left(\frac{\sqrt{10}}{2}, \frac{\sqrt{10}}{2}\right)$ |
+| Excentricidad | $e = \frac{\sqrt{5}}{3}$ | $e = \frac{\sqrt{5}}{3}$ |
+| Eje focal | Recta $u = 0$ | Recta $x - y = 0$ (es decir, $y = x$) |
+
+### Comprobación numérica
+
+Comprobamos que los vértices y covértices obtenidos satisfacen tanto la forma canónica en $(u, v)$ como la ecuación original en $(x, y)$ al sustituirlos con SymPy (siguiendo la lógica de comprobación del [Medio 1](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_geometria_espacio.html#medio-1.-el-plano-que-pasa-por-tres-puntos)):
+
+```{python}
+puntos_a_probar_xy = vertices_xy + covertices_xy
+for px, py in puntos_a_probar_xy:
+    val_orig = sp.simplify(ec_original.subs({x: px, y: py}))
+    print(f"Punto ({px}, {py}) -> evaluación en ec_original: {val_orig}")
+```
