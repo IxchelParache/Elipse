@@ -2,23 +2,264 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Atlas de Cónicas Rotadas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas de cónicas rotadas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 18px 40px;
+      line-height: 1.65;
+      color: #1e293b;
+    }
+    h1, h2, h3 {
+      color: #0f172a;
+      margin-top: 26px;
+    }
+    .nav-bar {
+      padding: 12px;
+      margin: 18px 0;
+      background: #f1f5f9;
+      border-radius: 8px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-inicio {
+      padding: 8px 14px;
+      background: #1e293b;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .btn-siguiente {
+      padding: 8px 14px;
+      background: #7c3aed;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .formula-box {
+      background: #f8fafc;
+      border-left: 4px solid #7c3aed;
+      padding: 10px 14px;
+      margin: 14px 0;
+      font-family: "Cambria Math", Georgia, serif;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.9em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #f1f5f9;
+    }
+  </style>
 </head>
-<body style="font-family: Arial, sans-serif; max-width: 850px; margin: 30px auto; padding: 0 16px;">
-  <h1>Proyecto integrador: Atlas de cónicas rotadas</h1>
+<body>
+  <h1>Atlas de cónicas rotadas</h1>
   <p><strong>Autoras:</strong> Arantza Castillo y Ixchel Parache</p>
 
-  <div style="padding: 12px; margin: 16px 0; background: #f1f5f9; border-radius: 8px; display: flex; gap: 12px; flex-wrap: wrap;">
-    <a href="./index.html" style="padding: 8px 14px; background: #1e293b; color: #ffffff; text-decoration: none; border-radius: 6px;">Inicio</a>
-    <a href="./Elipse.html" style="padding: 8px 14px; background: #7c3aed; color: #ffffff; text-decoration: none; border-radius: 6px;">Ir a la Elipse (Siguiente)</a>
+  <div class="nav-bar">
+    <a href="./index.html" class="btn-inicio">Inicio</a>
+    <a href="./Elipse.html" class="btn-siguiente">Siguiente: Visualización de la Elipse</a>
   </div>
 
-  <h2>Sección de mi compañera</h2>
-  <p>Aquí va el texto o trabajo de tu compañera (puedes editar este párrafo o pegar su contenido aquí).</p>
+  <h2>Objetivo</h2>
+  <p>Analizar la cónica: <strong>clasificarla</strong>, <strong>eliminar el término</strong> mediante una rotación de ejes, obtener su <strong>forma canónica</strong> y sus <strong>elementos</strong>, <strong>visualizarla</strong> en 2D y 3D, <strong>comprobar</strong> su definición como lugar geométrico, <strong>estimar un área</strong> con el método de Monte Carlo y <strong>publicar</strong> todo en un sitio web de Quarto en GitHub Pages.</p>
 
-  <div style="padding: 12px; margin: 24px 0; background: #f1f5f9; border-radius: 8px; display: flex; gap: 12px; flex-wrap: wrap;">
-    <a href="./index.html" style="padding: 8px 14px; background: #1e293b; color: #ffffff; text-decoration: none; border-radius: 6px;">Inicio</a>
-    <a href="./Elipse.html" style="padding: 8px 14px; background: #7c3aed; color: #ffffff; text-decoration: none; border-radius: 6px;">Siguiente: Visualización de la Elipse</a>
+  <h2>Clasificación y ángulo de rotación</h2>
+  <p>En nuestra ecuación <strong>13x² + 10xy + 13y² - 72 = 0</strong>, identificamos que <strong>A = 13</strong>, <strong>B = 10</strong> y <strong>C = 13</strong>. Como <strong>A = C</strong> y <strong>B ≠ 0</strong>, nos encontramos en el caso <strong>A = C</strong>. Nuestra estrategia consiste en rotar los ejes un ángulo <strong>θ = π/4 rad (45°)</strong> para eliminar el término cruzado <strong>xy</strong> y llevar la ecuación a su forma canónica en las coordenadas <strong>(u, v)</strong>.</p>
+
+  <pre><code>import sympy as sp
+from funciones import coeficientes, clasificar_conica, angulo_rotacion
+
+x, y, u, v = sp.symbols("x y u v", real=True)
+ec_original = 13*x**2 + 10*x*y + 13*y**2 - 72
+
+A, B, C, D, E, F = coeficientes(ec_original)
+tipo = clasificar_conica(A, B, C)
+theta = angulo_rotacion(A, B, C)
+
+print("Tipo:", tipo)
+print("Ángulo (rad):", theta, "| Grados:", sp.deg(theta))</code></pre>
+
+  <h2>Pruebas con assert</h2>
+  <pre><code>import numpy as np
+import sympy as sp
+from funciones import (
+    coeficientes,
+    clasificar_conica,
+    angulo_rotacion,
+    matriz_rotacion,
+)
+
+x, y = sp.symbols("x y", real=True)
+
+# Prueba 1 (externa): elipse sencilla 4x^2 + 9y^2 - 36 = 0 (sin rotación)
+ec_prueba_1 = 4*x**2 + 9*y**2 - 36
+assert coeficientes(ec_prueba_1) == [4, 0, 9, 0, 0, -36]
+assert clasificar_conica(4, 0, 9) == "elipse"
+assert angulo_rotacion(4, 0, 9) == 0
+
+# Prueba 2 (externa): parábola x^2 - 4y = 0 (discriminante = 0, sin rotación)
+ec_prueba_2 = x**2 - 4*y
+assert coeficientes(ec_prueba_2) == [1, 0, 0, 0, -4, 0]
+assert clasificar_conica(1, 0, 0) == "parábola"
+assert angulo_rotacion(1, 0, 0) == 0
+
+# Prueba 3 (externa): hipérbola xy - 4 = 0 (con término xy y A == C -&gt; pi/4 rad)
+ec_prueba_3 = x*y - 4
+assert coeficientes(ec_prueba_3) == [0, 1, 0, 0, 0, -4]
+assert clasificar_conica(0, 1, 0) == "hipérbola"
+assert angulo_rotacion(0, 1, 0) == sp.pi / 4
+
+# Comprobación extra de matriz_rotacion() en theta = 0
+assert np.allclose(matriz_rotacion(0), np.eye(2))
+
+print("Pruebas con 3 cónicas externas pasaron correctamente.")</code></pre>
+
+  <h2>Análisis algebraico</h2>
+
+  <h3>Clasificación y ángulo de rotación</h3>
+  <p>En nuestra ecuación <strong>13x² + 10xy + 13y² - 72 = 0</strong>, tenemos <strong>A = 13</strong>, <strong>B = 10</strong> y <strong>C = 13</strong>, por lo que se cumple el caso <strong>A = C</strong> con <strong>B ≠ 0</strong>. Como el denominador de <strong>tan(2θ) = B / (A - C)</strong> se anula cuando <strong>A = C</strong>, la rotación de <strong>2θ = π/2 rad (90°)</strong> elimina el término cruzado <strong>xy</strong>, dando un ángulo <strong>θ = π/4 rad (45°)</strong>. Conservamos el valor simbólico exacto con SymPy y recurrimos a evaluaciones numéricas solo cuando hace falta.</p>
+
+  <pre><code>import sympy as sp
+from funciones import coeficientes, clasificar_conica, angulo_rotacion
+
+x, y, u, v = sp.symbols("x y u v", real=True)
+
+ec_original = 13*x**2 + 10*x*y + 13*y**2 - 72
+
+A, B, C, D, E, F = coeficientes(ec_original)
+tipo = clasificar_conica(A, B, C)
+theta = angulo_rotacion(A, B, C)
+
+print("Coeficientes (A, B, C, D, E, F):", (A, B, C, D, E, F))
+print("Tipo:", tipo)
+print("Ángulo theta (rad):", theta)
+print("Ángulo theta (grados):", sp.simplify(sp.deg(theta)))</code></pre>
+
+  <h3>Rotación de ejes y forma canónica en (u, v)</h3>
+  <p>Sustituimos las coordenadas <strong>(x, y)</strong> en términos de las coordenadas rotadas <strong>(u, v)</strong> mediante las ecuaciones de rotación con <strong>θ = π/4</strong> para eliminar el producto <strong>xy</strong> y llevar la cónica a su forma canónica en <strong>(u, v)</strong>:</p>
+  <div class="formula-box">x = u·cos(θ) − v·sin(θ), &nbsp;&nbsp;&nbsp; y = u·sin(θ) + v·cos(θ)</div>
+
+  <pre><code>x_rot = u * sp.cos(theta) - v * sp.sin(theta)
+y_rot = u * sp.sin(theta) + v * sp.cos(theta)
+
+ec_rotada = sp.simplify(ec_original.subs({x: x_rot, y: y_rot}))
+ec_expandida = sp.expand(ec_rotada)
+
+print("Ecuación rotada en (u, v):", ec_expandida)
+
+# Forma canónica: 18*u**2 + 8*v**2 = 72 -&gt; u**2/4 + v**2/9 = 1
+forma_canonica_uv = sp.Eq(u**2 / 4 + v**2 / 9, 1)
+print("Forma canónica en (u, v):", forma_canonica_uv)</code></pre>
+
+  <p>Al dividir <strong>18u² + 8v² = 72</strong> entre <strong>72</strong>, obtenemos la forma canónica en <strong>(u, v)</strong>:</p>
+  <div class="formula-box">u² / 4 + v² / 9 = 1</div>
+
+  <h3>Elementos de la cónica en (u, v) y en (x, y)</h3>
+  <p>Como el denominador mayor está bajo <strong>v²</strong> (<strong>a² = 9 ⇒ a = 3</strong>) y el menor bajo <strong>u²</strong> (<strong>b² = 4 ⇒ b = 2</strong>), el eje mayor (eje focal) en coordenadas <strong>(u, v)</strong> coincide con el eje <strong>v</strong> (<strong>u = 0</strong>), y la distancia focal es <strong>c = √(a² − b²) = √5</strong>.</p>
+
+  <pre><code>a = sp.Integer(3)
+b = sp.Integer(2)
+c = sp.sqrt(a**2 - b**2)
+excentricidad = sp.simplify(c / a)
+
+centro_uv = (sp.Integer(0), sp.Integer(0))
+vertices_uv = [(sp.Integer(0), -a), (sp.Integer(0), a)]
+covertices_uv = [(-b, sp.Integer(0)), (b, sp.Integer(0))]
+focos_uv = [(sp.Integer(0), -c), (sp.Integer(0), c)]
+
+def a_xy(pu, pv):
+    return (
+        sp.simplify(x_rot.subs({u: pu, v: pv})),
+        sp.simplify(y_rot.subs({u: pu, v: pv}))
+    )
+
+centro_xy = a_xy(*centro_uv)
+vertices_xy = [a_xy(pu, pv) for pu, pv in vertices_uv]
+covertices_xy = [a_xy(pu, pv) for pu, pv in covertices_uv]
+focos_xy = [a_xy(pu, pv) for pu, pv in focos_uv]
+
+# Ecuación del eje focal (u = 0) en coordenadas (x, y)
+eje_focal_xy = sp.simplify(x_rot.subs({u: 0}) - y_rot.subs({u: 0}))
+
+print("Centro en (u, v):", centro_uv, "| en (x, y):", centro_xy)
+print("Vértices en (u, v):", vertices_uv, "| en (x, y):", vertices_xy)
+print("Covértices en (u, v):", covertices_uv, "| en (x, y):", covertices_xy)
+print("Focos en (u, v):", focos_uv, "| en (x, y):", focos_xy)
+print("Excentricidad:", excentricidad)
+print("Eje focal en (x, y): x - y =", eje_focal_xy)</code></pre>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Elemento</th>
+        <th>En coordenadas (u, v)</th>
+        <th>En coordenadas (x, y)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Centro</td>
+        <td>(0, 0)</td>
+        <td>(0, 0)</td>
+      </tr>
+      <tr>
+        <td>Vértices</td>
+        <td>(0, −3) y (0, 3)</td>
+        <td>(−3√2 / 2, −3√2 / 2) y (3√2 / 2, 3√2 / 2)</td>
+      </tr>
+      <tr>
+        <td>Covértices</td>
+        <td>(−2, 0) y (2, 0)</td>
+        <td>(−√2, √2) y (√2, −√2)</td>
+      </tr>
+      <tr>
+        <td>Focos</td>
+        <td>(0, −√5) y (0, √5)</td>
+        <td>(−√10 / 2, −√10 / 2) y (√10 / 2, √10 / 2)</td>
+      </tr>
+      <tr>
+        <td>Excentricidad</td>
+        <td>e = √5 / 3</td>
+        <td>e = √5 / 3</td>
+      </tr>
+      <tr>
+        <td>Eje focal</td>
+        <td>Recta u = 0</td>
+        <td>Recta x − y = 0 (es decir, y = x)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Comprobación numérica</h3>
+  <p>Comprobamos que los vértices y covértices obtenidos satisfacen tanto la forma canónica en <strong>(u, v)</strong> como la ecuación original en <strong>(x, y)</strong> al sustituirlos con SymPy.</p>
+
+  <pre><code>puntos_a_probar_xy = vertices_xy + covertices_xy
+for px, py in puntos_a_probar_xy:
+    val_orig = sp.simplify(ec_original.subs({x: px, y: py}))
+    print(f"Punto ({px}, {py}) -&gt; evaluación en ec_original: {val_orig}")</code></pre>
+
+  <div class="nav-bar">
+    <a href="./index.html" class="btn-inicio">Inicio</a>
+    <a href="./Elipse.html" class="btn-siguiente">Siguiente: Visualización de la Elipse</a>
   </div>
 </body>
 </html>
