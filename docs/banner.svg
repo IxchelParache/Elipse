@@ -1,0 +1,38 @@
+<svg width="800" height="220" viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="elipseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect width="800" height="220" rx="16" fill="url(#bg)" />
+
+  
+  <line x1="100" y1="110" x2="700" y2="110" stroke="#334155" stroke-width="1" stroke-dasharray="4 4" />
+  <line x1="400" y1="20" x2="400" y2="200" stroke="#334155" stroke-width="1" stroke-dasharray="4 4" />
+
+  
+  <g transform="translate(400, 110)">
+    <ellipse cx="0" cy="0" rx="230" ry="72" fill="none" stroke="url(#elipseGrad)" stroke-width="2.5" opacity="0.85">
+      <animateTransform attributeName="transform" type="rotate" from="-25" to="335" dur="24s" repeatCount="indefinite" />
+    </ellipse>
+    <ellipse cx="0" cy="0" rx="200" ry="58" fill="none" stroke="#818cf8" stroke-width="1" stroke-dasharray="6 6" opacity="0.6">
+      <animateTransform attributeName="transform" type="rotate" from="335" to="-25" dur="18s" repeatCount="indefinite" />
+    </ellipse>
+  </g>
+
+  
+  <text x="400" y="105" font-family="Segoe UI, Roboto, sans-serif" font-size="34" font-weight="700" fill="#f8fafc" text-anchor="middle" letter-spacing="1">
+    Atlas de Cónicas Rotadas
+  </text>
+  <text x="400" y="140" font-family="Consolas, monospace" font-size="16" fill="#93c5fd" text-anchor="middle">
+    13x² + 10xy + 13y² − 72 = 0
+  </text>
+</svg>
