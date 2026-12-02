@@ -80,7 +80,7 @@
   </p>
 
   <p style="text-align: center; font-size: 1.15em;">
-    <strong>Ecuación de la elipse:</strong> 13x² + 10xy + 13y² − 72 = 0
+    <strong>Ecuación de la elipse:</strong> $$13x² + 10xy + 13y² − 72 = 0$$
   </p>
 
   <div class="nav-bar">
@@ -89,19 +89,11 @@
      <a href="./conclusiones.html">Conclusiones y Referencias</a>
   </div>
 
-  <h2>Figuras</h2>
-  <div style="text-align: center; margin: 16px 0;">
-    <img src="./figuras/grafica1.png" alt="Gráfica 1" style="max-width: 100%; height: auto; border-radius: 8px;">
-  </div>
-  <div style="text-align: center; margin: 16px 0;">
-    <img src="./figuras/grafica2.png" alt="Gráfica 2" style="max-width: 100%; height: auto; border-radius: 8px;">
-  </div>
-
   <h2>Objetivo</h2>
   <p>Analizar la cónica: <strong>clasificarla</strong>, <strong>eliminar el término</strong> mediante una rotación de ejes, obtener su <strong>forma canónica</strong> y sus <strong>elementos</strong>, <strong>visualizarla</strong> en 2D y 3D, <strong>comprobar</strong> su definición como lugar geométrico, <strong>estimar un área</strong> con el método de Monte Carlo y <strong>publicar</strong> todo en un sitio web de Quarto en GitHub Pages.</p>
 
   <h2>Clasificación y ángulo de rotación</h2>
-  <p>En nuestra ecuación <strong>13x² + 10xy + 13y² - 72 = 0</strong>, identificamos que <strong>A = 13</strong>, <strong>B = 10</strong> y <strong>C = 13</strong>. Como <strong>A = C</strong> y <strong>B ≠ 0</strong>, nos encontramos en el caso <strong>A = C</strong>. Nuestra estrategia consiste en rotar los ejes un ángulo <strong>θ = π/4 rad (45°)</strong> para eliminar el término cruzado <strong>xy</strong> y llevar la ecuación a su forma canónica en las coordenadas <strong>(u, v)</strong>.</p>
+  <p>En nuestra ecuación <strong>$$13x² + 10xy + 13y² - 72 = 0$$</strong>, identificamos que <strong>A = 13</strong>, <strong>B = 10</strong> y <strong>C = 13</strong>. Como <strong>A = C</strong> y <strong>B ≠ 0</strong>, nos encontramos en el caso <strong>A = C</strong>. Nuestra estrategia consiste en rotar los ejes un ángulo <strong>θ = π/4 rad (45°)</strong> para eliminar el término cruzado <strong>xy</strong> y llevar la ecuación a su forma canónica en las coordenadas <strong>(u, v)</strong>.</p>
 
   <pre><code>import sympy as sp
 from funciones import coeficientes, clasificar_conica, angulo_rotacion
