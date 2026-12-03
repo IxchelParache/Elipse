@@ -201,6 +201,51 @@ th {
   background: #f1f5f9;
   color: #0f172a;
 }
+  body {
+  font-family: Arial, sans-serif;
+  max-width: 900px;
+  width: 100%;
+  margin: 30px auto;
+  padding: 0 18px 48px;
+  line-height: 1.7;
+  color: #1e293b;
+  background: radial-gradient(circle at top, #f8fafc 0%, #eef2ff 55%, #f8fafc 100%);
+  box-sizing: border-box;
+}
+
+/* Centra el contenido principal y la barra de navegación */
+main,
+header,
+.nav-bar,
+.page-columns,
+.content {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+/* Recuadros blancos para secciones con class="level2" */
+section.level2 {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-top: 24px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+/* Si algún h2 está suelto en index.html o conclusiones.html, envuélvelo en section.level2 */
+h1, h2, h3 {
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin-top: 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e2e8f0;
+}
 </style>
 </head>
 <body>
@@ -219,8 +264,12 @@ th {
     </div>
     </div>
   </div>
-
+  
+<section class="level2">
   <h1>Conclusiones y Referencias</h1>
+</section>
+  
+  <section class="level2">
 <h2>Conclusiones</h2>
   <p>
     A lo largo de este proyecto integramos el álgebra, el cálculo y la programación para estudiar a fondo la ecuación 13x<sup>2</sup> + 10xy + 13y<sup>2</sup> &minus; 72 = 0. Al detectar que los coeficientes cuadráticos en x<sup>2</sup> y y<sup>2</sup> coinciden (A = C = 13) y que existe un término mixto xy (B = 10), comprobamos que aplicar una rotación de ejes de &theta; = &pi;/4 elimina la inclinación cruzada y lleva la curva a su forma canónica u<sup>2</sup>/4 + v<sup>2</sup>/9 = 1. Esto permite identificar con claridad que se trata de una elipse centrada en el origen, con semiejes a = 3 y b = 2, y distancia focal c = &radic;5, sin perder de vista cómo se relacionan ambos sistemas de coordenadas.
@@ -231,7 +280,8 @@ th {
   <p>
     Finalmente, organizar todo el desarrollo en un sitio web publicado con GitHub Pages nos permitió reunir en un solo espacio el planteamiento inicial, las visualizaciones y el cierre del trabajo de forma clara y accesible. Este proceso refuerza la importancia de documentar bien los pasos y cuidar tanto la precisión matemática como la presentación visual de los resultados.
   </p>
-
+</section>
+  
 <div class="nav-bar">
   <a href="./index.html" class="btn-inicio">Volver al Inicio</a>
   <a href="./Elipse.html" class="btn-siguiente">Visualización de la elipse (Elipse.html)</a>
