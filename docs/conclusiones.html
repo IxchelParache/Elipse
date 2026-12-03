@@ -3,63 +3,99 @@
 <head>
   <meta charset="UTF-8">
   <title>Conclusiones y Referencias</title>
-  <style>
+<style>
     body {
       font-family: Arial, sans-serif;
       max-width: 900px;
       width: 100%;
       margin: 30px auto;
-      padding: 0 18px 40px;
-      line-height: 1.65;
+      padding: 0 18px 48px;
+      line-height: 1.7;
       color: #1e293b;
-      background-color: #ffffff;
+      background: radial-gradient(circle at top, #f8fafc 0%, #eef2ff 55%, #f8fafc 100%);
       box-sizing: border-box;
     }
-    h1, h2 {
+    h1, h2, h3 {
       color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+    h2 {
+      margin-top: 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    section, .card-seccion {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-top: 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
     }
     .nav-bar {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      align-items: center;
+      margin: 18px 0 24px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
     }
-    .nav-bar a {
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-      background: #1e293b;
+    .btn-inicio,
+    .btn-siguiente,
+    .btn-conclusiones {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
       color: #ffffff;
+      text-decoration: none;
       font-size: 14px;
-      .btn-inicio {
-      padding: 8px 14px;
-      background: #1e293b;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 6px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .btn-inicio:hover,
+    .btn-siguiente:hover,
+    .btn-conclusiones:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 16px rgba(15, 23, 42, 0.2);
+      filter: brightness(1.08);
+    }
+    .btn-inicio:active,
+    .btn-siguiente:active,
+    .btn-conclusiones:active {
+      transform: translateY(0);
+    }
+    .btn-inicio {
+      background: linear-gradient(135deg, #1e293b, #334155);
     }
     .btn-siguiente {
-      padding: 8px 14px;
-      background: #7c3aed;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 6px;
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
     }
     .btn-conclusiones {
-      padding: 8px 14px;
-      background: #0f766e;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 6px;
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+    }
+    ul, ol {
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 8px;
     }
   </style>
 </head>
 <body>
-  <div class="nav-bar">
-    <a href="./index.html">Inicio</a>
-    <a href="./Elipse.html">Visualización de la elipse</a>
-    <a href="./conclusiones.html">Conclusiones y Referencias</a>
-  </div>
+  
+<div class="nav-bar">
+  <a href="./index.html" class="btn-inicio">Volver al Inicio</a>
+  <a href="./Elipse.html" class="btn-siguiente">Visualización de la elipse (Elipse.html)</a>
+  <a href="./conclusiones.html" class="btn-conclusiones">Conclusiones y Referencias</a>
+</div>
 
   <h1>Conclusiones y Referencias</h1>
 <h2>Conclusiones</h2>
@@ -74,10 +110,10 @@
   </p>
 
 <div class="nav-bar">
-    <a href="./index.html">Inicio</a>
-    <a href="./Elipse.html">Visualización de la elipse</a>
-    <a href="./conclusiones.html">Conclusiones y Referencias</a>
-  </div>
-
+  <a href="./index.html" class="btn-inicio">Volver al Inicio</a>
+  <a href="./Elipse.html" class="btn-siguiente">Visualización de la elipse (Elipse.html)</a>
+  <a href="./conclusiones.html" class="btn-conclusiones">Conclusiones y Referencias</a>
+</div>
+  
 </body>
 </html>
