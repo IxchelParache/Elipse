@@ -283,10 +283,16 @@ h2 {
     <span class="math display">\[\frac{u^2}{4} + \frac{v^2}{9} = 1\]</span>
   </p>
   <p>
-    Esto permite identificar con claridad que se trata de una elipse centrada en el origen, con semiejes <span class="math inline">\(a = 3\)</span> y <span class="math inline">\(b = 2\)</span>, y distancia focal <span class="math inline">\(c = \sqrt{a^2 - b^2} = \sqrt{5}\)</span>, sin perder de vista cómo se relacionan ambos sistemas de coordenadas mediante la transformación <span class="math inline">\((x, y) \leftrightarrow (u, v)\)</span>.
+    Esto permite identificar con claridad que se trata de una elipse centrada en <span class="math inline">\((0, 0)\)</span>, con semieje mayor <span class="math inline">\(a = 3\)</span>, semieje menor <span class="math inline">\(b = 2\)</span> y distancia focal <span class="math inline">\(c = \sqrt{a^2 - b^2} = \sqrt{5}\)</span>. En el plano rotado y transformado a las coordenadas originales <span class="math inline">\((x, y)\)</span>, sus puntos clave quedan definidos con precisión mediante expresiones como <span class="math inline">\(\left(-\frac{3\sqrt{2}}{2}, -\frac{3\sqrt{2}}{2}\right)\)</span> y <span class="math inline">\(\left(\frac{3\sqrt{2}}{2}, \frac{3\sqrt{2}}{2}\right)\)</span> para los extremos del eje mayor, y <span class="math inline">\(\left(-\sqrt{2}, \sqrt{2}\right)\)</span> y <span class="math inline">\(\left(\sqrt{2}, -\sqrt{2}\right)\)</span> para los extremos del eje menor.
   </p>
   <p>
-    Más allá del resultado algebraico, trabajar con herramientas como SymPy, NumPy, R y Quarto nos ayudó a contrastar la solución exacta con representaciones gráficas en 2D y 3D y con simulaciones como la estimación del área por Monte Carlo (convergiendo hacia <span class="math inline">\(A = \pi ab = 6\pi \approx 18.849556\)</span>). Ver la misma elipse desde el planteamiento simbólico, la gráfica y el experimento numérico hace mucho más tangible qué significa rotar una cónica y cómo cada método aporta una lectura distinta pero complementaria del problema.
+    Más allá del resultado algebraico, trabajar con herramientas como SymPy, NumPy, R y Quarto nos ayudó a contrastar la solución exacta con representaciones gráficas en 2D y 3D y con simulaciones como la estimación del área por Monte Carlo, donde la aproximación converge hacia el valor exacto:
+  </p>
+  <p>
+    <span class="math display">\[A_{\text{exacta}} = \pi \cdot a \cdot b = \pi(3)(2) = 6\pi \approx 18.849556\]</span>
+  </p>
+  <p>
+    Ver la misma elipse desde el planteamiento simbólico, la gráfica y el experimento numérico hace mucho más tangible qué significa rotar una cónica y cómo cada método aporta una lectura distinta pero complementaria del problema.
   </p>
   <p>
     Finalmente, organizar todo el desarrollo en un sitio web publicado con GitHub Pages nos permitió reunir en un solo espacio el planteamiento inicial, las visualizaciones y el cierre del trabajo de forma clara y accesible. Este proceso refuerza la importancia de documentar bien los pasos y cuidar tanto la precisión matemática como la presentación visual de los resultados.
