@@ -13,76 +13,111 @@
     };
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  <style>
+ <style>
     body {
       font-family: Arial, sans-serif;
       max-width: 900px;
+      width: 100%;
       margin: 30px auto;
-      padding: 0 18px 40px;
-      line-height: 1.65;
+      padding: 0 18px 48px;
+      line-height: 1.7;
       color: #1e293b;
+      background: radial-gradient(circle at top, #f8fafc 0%, #eef2ff 55%, #f8fafc 100%);
+      box-sizing: border-box;
     }
     h1, h2, h3 {
       color: #0f172a;
       margin-top: 26px;
+      letter-spacing: -0.01em;
+    }
+    h2 {
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
     }
     .nav-bar {
-      padding: 12px;
-      margin: 18px 0;
-      background: #f1f5f9;
-      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 18px 0 24px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-inicio,
+    .btn-siguiente,
+    .btn-conclusiones {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .btn-inicio:hover,
+    .btn-siguiente:hover,
+    .btn-conclusiones:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 16px rgba(15, 23, 42, 0.2);
+      filter: brightness(1.08);
+    }
+    .btn-inicio:active,
+    .btn-siguiente:active,
+    .btn-conclusiones:active {
+      transform: translateY(0);
     }
     .btn-inicio {
-      padding: 8px 14px;
-      background: #1e293b;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 6px;
+      background: linear-gradient(135deg, #1e293b, #334155);
     }
     .btn-siguiente {
-      padding: 8px 14px;
-      background: #7c3aed;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 6px;
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
     }
     .btn-conclusiones {
-      padding: 8px 14px;
-      background: #0f766e;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 6px;
+      background: linear-gradient(135deg, #0f766e, #0d9488);
     }
     .formula-box {
       background: #f8fafc;
       border-left: 4px solid #7c3aed;
-      padding: 10px 14px;
-      margin: 14px 0;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin: 16px 0;
       overflow-x: auto;
     }
     pre {
       background: #0f172a;
       color: #e2e8f0;
-      padding: 14px;
-      border-radius: 8px;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #1e293b;
       overflow-x: auto;
       font-size: 0.9em;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
     table {
       width: 100%;
       border-collapse: collapse;
       margin: 18px 0;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
     }
     th, td {
       border: 1px solid #cbd5e1;
-      padding: 10px;
+      padding: 10px 12px;
       text-align: left;
     }
     th {
       background: #f1f5f9;
+      color: #0f172a;
     }
   </style>
 </head>
@@ -99,11 +134,11 @@
     <strong>Ecuación de la elipse:</strong> $$13x^2 + 10xy + 13y^2 - 72 = 0$$
   </p>
 
-  <div class="nav-bar">
-    <a href="./index.html" class="btn-inicio">Inicio (index.html)</a>
-    <a href="./Elipse.html" class="btn-siguiente">Visualización de la elipse (Elipse.html)</a>
-    <a href="./conclusiones.html" class="btn-conclusiones">Conclusiones y Referencias</a>
-  </div>
+ <div class="nav-bar">
+  <a href="./index.html" class="btn-inicio">Volver al Inicio</a>
+  <a href="./Elipse.html" class="btn-siguiente">Visualización de la elipse (Elipse.html)</a>
+  <a href="./conclusiones.html" class="btn-conclusiones">Conclusiones y Referencias</a>
+</div>
   
    <div class="quarto-title-meta"> 
     <div>
@@ -298,10 +333,11 @@ for px, py in puntos_a_probar_xy:
     val_orig = sp.simplify(ec_original.subs({x: px, y: py}))
     print(f"Punto ({px}, {py}) -&gt; evaluación en ec_original: {val_orig}")</code></pre>
 
-  <div class="nav-bar">
-    <a href="./index.html" class="btn-inicio">Inicio</a>
-    <a href="./Elipse.html" class="btn-siguiente">Siguiente: Visualización de la Elipse</a>
-    <a href="./conclusiones.html" class="btn-conclusiones">Conclusiones y Referencias</a>
-  </div>
+ <div class="nav-bar">
+  <a href="./index.html" class="btn-inicio">Volver al Inicio</a>
+  <a href="./Elipse.html" class="btn-siguiente">Visualización de la elipse (Elipse.html)</a>
+  <a href="./conclusiones.html" class="btn-conclusiones">Conclusiones y Referencias</a>
+</div>
+  
 </body>
 </html>
