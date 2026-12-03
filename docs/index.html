@@ -211,6 +211,51 @@ th {
   background: #f1f5f9;
   color: #0f172a;
 }
+  body {
+  font-family: Arial, sans-serif;
+  max-width: 900px;
+  width: 100%;
+  margin: 30px auto;
+  padding: 0 18px 48px;
+  line-height: 1.7;
+  color: #1e293b;
+  background: radial-gradient(circle at top, #f8fafc 0%, #eef2ff 55%, #f8fafc 100%);
+  box-sizing: border-box;
+}
+
+/* Centra el contenido principal y la barra de navegación */
+main,
+header,
+.nav-bar,
+.page-columns,
+.content {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+/* Recuadros blancos para secciones con class="level2" */
+section.level2 {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-top: 24px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+/* Si algún h2 está suelto en index.html o conclusiones.html, envuélvelo en section.level2 */
+h1, h2, h3 {
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin-top: 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e2e8f0;
+}
 </style>
 </head>
 <body>
@@ -241,13 +286,14 @@ th {
     </div>
   </div>
 
-
+<section class="level2">
   <h2>Objetivo</h2>
   <p>Analizar la cónica: <strong>clasificarla</strong>, <strong>eliminar el término</strong> mediante una rotación de ejes, obtener su <strong>forma canónica</strong> y sus <strong>elementos</strong>, <strong>visualizarla</strong> en 2D y 3D, <strong>comprobar</strong> su definición como lugar geométrico, <strong>estimar un área</strong> con el método de Monte Carlo y <strong>publicar</strong> todo en un sitio web de Quarto en GitHub Pages.</p>
-
+</section>
+  
+  <section class="level2">
   <h2>Clasificación y ángulo de rotación</h2>
   <p>En nuestra ecuación $13x^2 + 10xy + 13y^2 - 72 = 0$, identificamos que $A = 13$, $B = 10$ y $C = 13$. Como $A = C$ y $B \neq 0$, nos encontramos en el caso $A = C$. Nuestra estrategia consiste en rotar los ejes un ángulo $\theta = \frac{\pi}{4}\text{ rad}$ ($45^\circ$) para eliminar el término cruzado $xy$ y llevar la ecuación a su forma canónica en las coordenadas $(u, v)$.</p>
-
   <pre><code>import sympy as sp
 from funciones import coeficientes, clasificar_conica, angulo_rotacion
 
@@ -260,7 +306,9 @@ theta = angulo_rotacion(A, B, C)
 
 print("Tipo:", tipo)
 print("Ángulo (rad):", theta, "| Grados:", sp.deg(theta))</code></pre>
-
+</section>
+  
+    <section class="level2">
   <h2>Pruebas con assert</h2>
   <p>Estas comprobaciones verifican que la extracción de coeficientes, la clasificación de cónicas, el ángulo de rotación y la matriz de rotación devuelvan los resultados esperados en casos conocidos.</p>
   <pre><code>import numpy as np
@@ -296,9 +344,13 @@ assert angulo_rotacion(0, 1, 0) == sp.pi / 4
 assert np.allclose(matriz_rotacion(0), np.eye(2))
 
 print("Pruebas con 3 cónicas externas pasaron correctamente.")</code></pre>
-
+</section>
+  
+      <section class="level2">
   <h2>Análisis algebraico</h2>
-
+</section>
+  
+        <section class="level2">
   <h3>Clasificación y ángulo de rotación</h3>
   <p>En nuestra ecuación $13x^2 + 10xy + 13y^2 - 72 = 0$, tenemos $A = 13$, $B = 10$ y $C = 13$, por lo que se cumple el caso $A = C$ con $B \neq 0$. Como el denominador de $\tan(2\theta) = \frac{B}{A - C}$ se anula cuando $A = C$, la rotación de $2\theta = \frac{\pi}{2}\text{ rad}$ ($90^\circ$) elimina el término cruzado $xy$, dando un ángulo $\theta = \frac{\pi}{4}\text{ rad}$ ($45^\circ$). Conservamos el valor simbólico exacto con SymPy y recurrimos a evaluaciones numéricas solo cuando hace falta.</p>
 
@@ -317,7 +369,9 @@ print("Coeficientes (A, B, C, D, E, F):", (A, B, C, D, E, F))
 print("Tipo:", tipo)
 print("Ángulo theta (rad):", theta)
 print("Ángulo theta (grados):", sp.simplify(sp.deg(theta)))</code></pre>
-
+</section>
+        
+          <section class="level2">
   <h3>Rotación de ejes y forma canónica en $(u, v)$</h3>
   <p>Sustituimos las coordenadas $(x, y)$ en términos de las coordenadas rotadas $(u, v)$ mediante las ecuaciones de rotación con $\theta = \frac{\pi}{4}$ para eliminar el producto $xy$ y llevar la cónica a su forma canónica en $(u, v)$:</p>
   <div class="formula-box">
@@ -340,7 +394,9 @@ print("Forma canónica en (u, v):", forma_canonica_uv)</code></pre>
   <div class="formula-box">
     $$\frac{u^2}{4} + \frac{v^2}{9} = 1$$
   </div>
-
+</section>
+        
+            <section class="level2">
   <h3>Elementos de la cónica en $(u, v)$ y en $(x, y)$</h3>
   <p>Como el denominador mayor está bajo $v^2$ ($a^2 = 9 \Rightarrow a = 3$) y el menor bajo $u^2$ ($b^2 = 4 \Rightarrow b = 2$), el eje mayor (eje focal) en coordenadas $(u, v)$ coincide con el eje $v$ ($u = 0$), y la distancia focal es $c = \sqrt{a^2 - b^2} = \sqrt{5}$.</p>
 
@@ -374,7 +430,8 @@ print("Covértices en (u, v):", covertices_uv, "| en (x, y):", covertices_xy)
 print("Focos en (u, v):", focos_uv, "| en (x, y):", focos_xy)
 print("Excentricidad:", excentricidad)
 print("Eje focal en (x, y): x - y =", eje_focal_xy)</code></pre>
-
+</section>
+        
   <table>
     <thead>
       <tr>
