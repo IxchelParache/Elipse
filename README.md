@@ -1,5 +1,5 @@
 <div align="center">
- <img src="/banner.svg" alt="Atlas de Cónicas Rotadas" style="width: 100%; max-width: 900px; border-radius: 8px;">
+ <img src="./banner.svg" alt="Atlas de Cónicas Rotadas" style="width: 100%; max-width: 900px; border-radius: 8px;">
 </div>
 
 [![Quarto](https://img.shields.io/badge/Quarto-75AADB?style=flat&logo=quarto&logoColor=white)](#)
