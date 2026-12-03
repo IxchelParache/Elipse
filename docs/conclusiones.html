@@ -273,33 +273,40 @@ h2 {
 <section class="level2">
   <h1>Conclusiones y Referencias</h1>
 </section>
-  
-  <section class="level2">
-<h2>Conclusiones</h2>
-    
+
+<section class="level2">
+  <h2>Conclusiones</h2>
   <p>
-    A lo largo de este proyecto integramos el álgebra, el cálculo y la programación para estudiar a fondo la ecuación 13x<sup>2</sup> + 10xy + 13y<sup>2</sup> &minus; 72 = 0. Al detectar que los coeficientes cuadráticos en x<sup>2</sup> y y<sup>2</sup> coinciden (A = C = 13) y que existe un término mixto xy (B = 10), comprobamos que aplicar una rotación de ejes de &theta; = &pi;/4 elimina la inclinación cruzada y lleva la curva a su forma canónica u<sup>2</sup>/4 + v<sup>2</sup>/9 = 1. Esto permite identificar con claridad que se trata de una elipse centrada en el origen, con semiejes a = 3 y b = 2, y distancia focal c = &radic;5, sin perder de vista cómo se relacionan ambos sistemas de coordenadas.
+    A lo largo de este proyecto integramos el álgebra, el cálculo y la programación para estudiar a fondo la ecuación <span class="math inline">\(13x^2 + 10xy + 13y^2 - 72 = 0\)</span>. Al detectar que los coeficientes cuadráticos en <span class="math inline">\(x^2\)</span> y <span class="math inline">\(y^2\)</span> coinciden (<span class="math inline">\(A = C = 13\)</span>) y que existe un término mixto <span class="math inline">\(xy\)</span> (<span class="math inline">\(B = 10\)</span>), comprobamos que aplicar una rotación de ejes de <span class="math inline">\(\theta = \frac{\pi}{4}\)</span> elimina la inclinación cruzada y lleva la curva a su forma canónica:
   </p>
   <p>
-    Más allá del resultado algebraico, trabajar con herramientas como SymPy, NumPy, R y Quarto nos ayudó a contrastar la solución exacta con representaciones gráficas en 2D y 3D y con simulaciones como la estimación del área por Monte Carlo. Ver la misma elipse desde el planteamiento simbólico, la gráfica y el experimento numérico hace mucho más tangible qué significa rotar una cónica y cómo cada método aporta una lectura distinta pero complementaria del problema.
+    <span class="math display">\[\frac{u^2}{4} + \frac{v^2}{9} = 1\]</span>
+  </p>
+  <p>
+    Esto permite identificar con claridad que se trata de una elipse centrada en el origen, con semiejes <span class="math inline">\(a = 3\)</span> y <span class="math inline">\(b = 2\)</span>, y distancia focal <span class="math inline">\(c = \sqrt{a^2 - b^2} = \sqrt{5}\)</span>, sin perder de vista cómo se relacionan ambos sistemas de coordenadas mediante la transformación <span class="math inline">\((x, y) \leftrightarrow (u, v)\)</span>.
+  </p>
+  <p>
+    Más allá del resultado algebraico, trabajar con herramientas como SymPy, NumPy, R y Quarto nos ayudó a contrastar la solución exacta con representaciones gráficas en 2D y 3D y con simulaciones como la estimación del área por Monte Carlo (convergiendo hacia <span class="math inline">\(A = \pi ab = 6\pi \approx 18.849556\)</span>). Ver la misma elipse desde el planteamiento simbólico, la gráfica y el experimento numérico hace mucho más tangible qué significa rotar una cónica y cómo cada método aporta una lectura distinta pero complementaria del problema.
   </p>
   <p>
     Finalmente, organizar todo el desarrollo en un sitio web publicado con GitHub Pages nos permitió reunir en un solo espacio el planteamiento inicial, las visualizaciones y el cierre del trabajo de forma clara y accesible. Este proceso refuerza la importancia de documentar bien los pasos y cuidar tanto la precisión matemática como la presentación visual de los resultados.
   </p>
 </section>
 
-        <section class="level2">
-<h2>Agradecimientos</h2>
-    
+<section class="level2">
+  <h2>Agradecimientos</h2>
   <p>
+    Agradecemos a Gemini y ChatGPT por el apoyo constante al depurar código, ordenar ideas, revisar formatos y resolver dudas técnicas durante todo el desarrollo del proyecto.
   </p>
   <p>
-   </p>
+    Extendemos un agradecimiento muy especial a las computadoras de 2015 y 2016 que aguantaron jornadas largas de compilación, renderizado y pestañas abiertas, así como al fiel mouse de 2013 que siguió respondiendo clic tras clic cuando más se necesitaba.
+  </p>
   <p>
-   </p>
+    Gracias también a la electricidad, al internet de casa, a los datos móviles que salvaron entregas de último minuto y al internet de la ENES, además de a la cafeína que mantuvo despierta la concentración en los momentos clave y a la mamá de Arantza por su apoyo y hospitalidad.
+  </p>
 </section>
-      
-        <section class="level2">
+
+<section class="level2">
   <h2>Referencias</h2>
   <ul>
     <li>
@@ -310,6 +317,18 @@ h2 {
     </li>
     <li>
       <a href="https://quarto.org/docs/guide/" target="_blank" rel="noopener noreferrer">Guía de Quarto</a>
+    </li>
+    <li>
+      Gemini — Asistente de inteligencia artificial utilizado para apoyo técnico, estructuración y redacción.
+    </li>
+    <li>
+      ChatGPT — Asistente de inteligencia artificial utilizado como apoyo para revisión y resolución de dudas.
+    </li>
+    <li>
+      Repositorio de GitHub de la profesora — Materiales, lineamientos y recursos del curso. <em>(Puedes sustituir este texto por el enlace directo al repositorio cuando gustes)</em>.
+    </li>
+    <li>
+      Actividades y guías de trabajo de la profesora — Enunciados, ejercicios y criterios de evaluación del curso.
     </li>
   </ul>
 </section>
