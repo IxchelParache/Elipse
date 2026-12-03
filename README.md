@@ -12,11 +12,9 @@ $$13x^2 + 10xy + 13y^2 - 72 = 0$$
 
 ## Ver en línea
 
- <div class="nav-bar">
-  <a href="./index.html" class="btn-inicio">Volver al Inicio</a>
-  <a href="./Elipse.html" class="btn-siguiente">Visualización de la elipse (Elipse.html)</a>
-  <a href="./conclusiones.html" class="btn-conclusiones">Conclusiones y Referencias</a>
-</div>
+* [Volver al Inicio](https://ixchelparache.github.io/Atlas-de-c-nicas-rotadas/index.html)
+* [Visualización de la elipse](https://ixchelparache.github.io/Atlas-de-c-nicas-rotadas/Elipse.html)
+* [Conclusiones y Referencias](https://ixchelparache.github.io/Atlas-de-c-nicas-rotadas/conclusiones.html)
 
 ## Figuras
 
