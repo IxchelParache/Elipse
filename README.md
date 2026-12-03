@@ -1,5 +1,5 @@
 <div align="center">
- <img src="./banner.svg" alt="Atlas de Cónicas Rotadas" style="width: 100%; max-width: 900px; border-radius: 8px;">
+ <img src="docs./banner.svg" alt="Atlas de Cónicas Rotadas" style="width: 100%; max-width: 900px; border-radius: 8px;">
 </div>
 
 [![Quarto](https://img.shields.io/badge/Quarto-75AADB?style=flat&logo=quarto&logoColor=white)](#)
@@ -12,9 +12,11 @@ $$13x^2 + 10xy + 13y^2 - 72 = 0$$
 
 ## Ver en línea
 
-[Abrir parte de mi compañera (index.html)](./docs/index.html)
-
-[Abrir mi parte - Visualización de la elipse (Elipse.html)](./docs/Elipse.html)
+ <div class="nav-bar">
+  <a href="./index.html" class="btn-inicio">Volver al Inicio</a>
+  <a href="./Elipse.html" class="btn-siguiente">Visualización de la elipse (Elipse.html)</a>
+  <a href="./conclusiones.html" class="btn-conclusiones">Conclusiones y Referencias</a>
+</div>
 
 ## Figuras
 
