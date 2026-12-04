@@ -1,0 +1,403 @@
+---
+title: "Proyecto integrador: atlas de cónicas rotadas"
+author: "Arantza Castillo y Ixchel Parache"
+format: html
+editor: visual
+engine: knitr
+html:
+    theme: cosmo
+    toc: true
+    toc-location: right
+    code-fold: true
+    smooth-scroll: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup-reticulate
+#| include: false
+library(reticulate)
+py_require(c("numpy", "sympy", "matplotlib", "plotly"))
+```
+
+## **VISUALIZACIÓN 2D**
+
+Partimos de la ecuación general de segundo grado: $13x^2 + 10xy + 13y^2 - 72 = 0$ . Al rotar los ejes un ángulo $\theta = \frac{\pi}{4}$, la cónica corresponde a una elipse centrada en el origen cuya forma canónica en las coordenadas rotadas \$(u,v)\$ es: $\frac{u^2}{4} + \frac{v^2}{9} = 1$ . De aquí obtenemos semieje mayor $a = 3$, semieje menor $b = 2$ y distancia focal $c = \sqrt{a^2 - b^2} = \sqrt{5}$ . Parametrizamos la elipse en $(u,v)$ mediante $u(t) = 2\cos(t)$ y $v(t) = 3\sin(t)$ con $t \in [0, 2\pi]$, y transformamos cada punto a las coordenadas originales $(x,y)$ .
+
+En la **Figura 1** se observa la curva rotada junto con los ejes originales, los ejes rotados $(u , v)$ y los elementos de la elipse: el centro en $(0,0)$, los vértices sobre el eje mayor (asociado al semieje $a = 3$), los covértices sobre el eje menor (asociado al semieje $b = 2$) y los focos ubicados a distancia $c = \sqrt{5}$ del centro a lo largo del eje focal.
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+t = np.linspace(0, 2 * np.pi, 400)
+a, b = 3.0, 2.0
+u_vals = b * np.cos(t)
+v_vals = a * np.sin(t)
+
+theta = np.pi / 4
+x_vals = u_vals * np.cos(theta) - v_vals * np.sin(theta)
+y_vals = u_vals * np.sin(theta) + v_vals * np.cos(theta)
+
+fig, ax = plt.subplots(figsize=(7, 7))
+ax.plot(x_vals, y_vals, color="navy", lw=2.2, label=r"$13x^2 + 10xy + 13y^2 - 72 = 0$")
+
+ax.axhline(0, color="gray", lw=0.8, ls="--")
+ax.axvline(0, color="gray", lw=0.8, ls="--")
+rango = np.linspace(-3.5, 3.5, 100)
+ax.plot(rango, rango, color="green", ls=":", lw=1.4, label=r"Eje $u$ ($y = x$)")
+ax.plot(rango, -rango, color="purple", ls=":", lw=1.4, label=r"Eje focal $v$ ($y = -x$)")
+
+s2 = np.sqrt(2)
+s10 = np.sqrt(10)
+
+ax.scatter([0], [0], color="black", s=50, zorder=5, label="Centro $(0, 0)$")
+ax.scatter([-1.5 * s2, 1.5 * s2], [1.5 * s2, -1.5 * s2], color="red", s=60, zorder=5, label="Vértices")
+ax.scatter([s2, -s2], [s2, -s2], color="orange", s=60, zorder=5, label="Covértices")
+ax.scatter([-0.5 * s10, 0.5 * s10], [0.5 * s10, -0.5 * s10], color="magenta", marker="X", s=85, zorder=5, label="Focos")
+
+ax.set_aspect("equal")
+ax.set_xlim(-3.5, 3.5)
+ax.set_ylim(-3.5, 3.5)
+ax.set_title(r"Elipse Rotada ($\theta = \pi/4$) y sus Elementos")
+ax.set_xlabel("$x$")
+ax.set_ylabel("$y$")
+ax.grid(True, alpha=0.3)
+ax.legend(loc="upper right", fontsize=8.5)
+plt.show()
+```
+
+> *Nota (Figura 1):* El rango \`(-3.5, 3.5)\` fija los límites mínimo y máximo de los ejes $x$ (\`ax.set_xlim\`) y $y$ (\`ax.set_ylim\`) para encuadrar completa la elipse rotada y sus elementos.
+
+En la **Figura 1**, los vértices y focos quedan alineados sobre el eje focal de la elipse (la recta inclinada por la rotación 𝜃 =𝜋4), mientras que los covértices marcan el ancho perpendicular determinado por 𝑏 =2.
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 2 * np.pi, 400)
+a, b = 3.0, 2.0
+u_vals = b * np.cos(t)
+v_vals = a * np.sin(t)
+
+theta = np.pi / 4
+x_vals = u_vals * np.cos(theta) - v_vals * np.sin(theta)
+y_vals = u_vals * np.sin(theta) + v_vals * np.cos(theta)
+
+fig, ax = plt.subplots(figsize=(7, 7))
+
+# Comprobación Punteada de la Elipse Rotada ($\theta = \pi/4$)
+ax.plot(x_vals, y_vals, color="navy", lw=2.2, label=r"$13x^2 + 10xy + 13y^2 - 72 = 0$")
+ax.plot(x_vals, y_vals, color="crimson", lw=1.3, ls="--", label="Contorno punteado rotado")
+
+ax.axhline(0, color="gray", lw=0.8, ls="--")
+ax.axvline(0, color="gray", lw=0.8, ls="--")
+rango = np.linspace(-3.5, 3.5, 100)
+ax.plot(rango, rango, color="green", ls=":", lw=1.4, label=r"Eje $u$ ($y = x$)")
+ax.plot(rango, -rango, color="purple", ls=":", lw=1.4, label=r"Eje focal $v$ ($y = -x$)")
+
+s2 = np.sqrt(2)
+s10 = np.sqrt(10)
+
+ax.scatter([0], [0], color="black", s=50, zorder=5, label="Centro $(0, 0)$")
+ax.scatter([-1.5 * s2, 1.5 * s2], [1.5 * s2, -1.5 * s2], color="red", s=60, zorder=5, label="Vértices")
+ax.scatter([s2, -s2], [s2, -s2], color="orange", s=60, zorder=5, label="Covértices")
+ax.scatter([-0.5 * s10, 0.5 * s10], [0.5 * s10, -0.5 * s10], color="magenta", marker="X", s=85, zorder=5, label="Focos")
+
+ax.set_aspect("equal")
+# El intervalo (-3.5, 3.5) fija los límites mínimo y máximo de los ejes x y y en la gráfica
+ax.set_xlim(-3.5, 3.5)
+ax.set_ylim(-3.5, 3.5)
+
+ax.set_title(r"Elipse Rotada ($\theta = \pi/4$) y sus Elementos")
+ax.set_xlabel("$x$")
+ax.set_ylabel("$y$")
+ax.grid(True, alpha=0.3)
+ax.legend(loc="upper right", fontsize=8.5)
+plt.tight_layout()
+plt.savefig("elipse_rotada_punteada.png", dpi=200)
+plt.show()
+```
+
+> *Nota (**Figura 2**):* El intervalo \`(-3.5, 3.5)\` encuadra la curva completa y permite verificar visualmente que el contorno punteado coincide con la elipse rotada.
+
+## **COMPROBACIÓN CON MATRIZ DE ROTACIÓN**
+
+Las ecuaciones de rotación de ejes equivalen al producto de la matriz de rotación \$R(\\theta)\$ por el vector de coordenadas $(u, v)^T$:
+
+$\begin{pmatrix} x \\ y \end{pmatrix} = R(\theta)\begin{pmatrix} u \\ v \end{pmatrix} = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} \begin{pmatrix} u \\ v \end{pmatrix} = \begin{pmatrix} u\cos\theta - v\sin\theta \\ u\sin\theta + v\cos\theta \end{pmatrix}$
+
+*Estrategia para el ángulo:* Como los coeficientes cumplen $A = 13$ y $C = 13$ (es decir, $A = C$), la condición $\cot(2\theta) = \frac{A - C}{B} = 0$ conduce directamente a $\theta = \frac{\pi}{4}$, eliminando el término cruzado $10xy$.
+
+```{python}
+import numpy as np
+import sympy as sp
+
+u_sym, v_sym = sp.symbols("u v", real=True)
+th_sym = sp.pi / 4
+
+R_sym = sp.Matrix([
+    [sp.cos(th_sym), -sp.sin(th_sym)],
+    [sp.sin(th_sym),  sp.cos(th_sym)]
+])
+vec_uv = sp.Matrix([u_sym, v_sym])
+vec_xy = R_sym * vec_uv
+
+print("Producto matricial R(pi/4) * [u, v]^T:")
+sp.pprint(vec_xy)
+
+R_num = np.array([
+    [np.cos(theta), -np.sin(theta)],
+    [np.sin(theta),  np.cos(theta)]
+])
+
+puntos_uv = np.vstack([u_vals, v_vals])
+puntos_xy = R_num @ puntos_uv
+x_num, y_num = puntos_xy[0], puntos_xy[1]
+
+residuos = 13 * x_num**2 + 10 * x_num * y_num + 13 * y_num**2 - 72
+error_maximo = np.max(np.abs(residuos))
+
+print(f"\nError numérico máximo: {error_maximo:.2e}")
+assert np.allclose(residuos, 0)
+
+F1 = np.array([-np.sqrt(10) / 2,  np.sqrt(10) / 2])
+F2 = np.array([ np.sqrt(10) / 2, -np.sqrt(10) / 2])
+
+puntos = np.column_stack([x_num, y_num])
+dist_F1 = np.linalg.norm(puntos - F1, axis=1)
+dist_F2 = np.linalg.norm(puntos - F2, axis=1)
+suma_distancias = dist_F1 + dist_F2
+
+print(f"Desviación máxima respecto a 2a = 6: {np.max(np.abs(suma_distancias - 6.0)):.2e}")
+assert np.allclose(suma_distancias, 6.0)
+```
+
+> *Nota:* El error del orden de $10^{-15}$ corresponde únicamente al redondeo de punto flotante de \`NumPy\`, confirmando que la transformación rotada satisface la ecuación original.
+
+**Resultados de verificación:**
+
+- El producto simbólico 𝑅⁢(𝜋/4)⁢\[𝑢,𝑣\]𝑇 transforma los puntos del sistema rotado (𝑢,𝑣) hacia el sistema original (𝑥,𝑦), trasladando allí los vértices, covértices y focos de la elipse.
+
+- Al sustituir los puntos transformados de la curva en la ecuación original, el error numérico máximo es del orden de 4.26 ×10−14 (prácticamente cero, por precisión de punto flotante).
+
+- La suma de distancias desde cualquier punto de la elipse a ambos focos 𝐹1 y 𝐹2 se mantiene constante en 2⁢𝑎 =6 con desviación máxima de 1.78 ×10−15.
+
+## **COMPROBACIÓN COMO LUGAR GEOMÉTRICO**
+
+Por definición, una elipse es el lugar geométrico de los puntos $P(x, y)$ cuya suma de distancias a los focos $F_1$ y $F_2$ es constante e igual a $2a$:
+
+$d(P, F_1) + d(P, F_2) = 2a = 2(3) = 6$
+
+```{python}
+F1 = np.array([-np.sqrt(10) / 2,  np.sqrt(10) / 2])
+F2 = np.array([ np.sqrt(10) / 2, -np.sqrt(10) / 2])
+
+puntos = np.column_stack([x_num, y_num])
+dist_F1 = np.linalg.norm(puntos - F1, axis=1)
+dist_F2 = np.linalg.norm(puntos - F2, axis=1)
+suma_distancias = dist_F1 + dist_F2
+
+print(f"Suma mínima:  {np.min(suma_distancias):.10f}")
+print(f"Suma máxima:  {np.max(suma_distancias):.10f}")
+print(f"Error vs 6.0: {np.max(np.abs(suma_distancias - 6.0)):.2e}")
+
+assert np.allclose(suma_distancias, 6.0)
+```
+
+En todos los puntos de la curva la suma vale $6$ (salvo el redondeo numérico), verificando que la elipse rotada cumple su definición geométrica con focos en $F_1\left(-\frac{\sqrt{10}}{2}, \frac{\sqrt{10}}{2}\right)$ y $F_2\left(\frac{\sqrt{10}}{2}, -\frac{\sqrt{10}}{2}\right)$.
+
+En todos los puntos 𝑃⁡(𝑥,𝑦) calculados sobre la elipse, la suma de distancias hacia los focos 𝐹1 y 𝐹2 vale 6.0000000000 con una diferencia máxima frente a 2⁢𝑎 =6.0 de 1.78 ×10−15, lo que confirma su definición como lugar geométrico.
+
+## **ÁREA CON EL MÉTODO DE MONTE CARLO**
+
+### CONVERGENCIA
+
+El área exacta de una elipse con semiejes $a = 3$ y $b = 2$ es:
+
+$A_{\text{exacta}} = \pi \cdot a \cdot b = \pi(3)(2) = 6\pi \approx 18.849556$
+
+Consideramos la región cuadrada $[-3, 3] \times [-3, 3]$ de área $A_{\text{caja}} = 36$, que contiene por completo a la elipse, y lanzamos $N = 100\,000$ puntos aleatorios con semilla fija (`seed = 42`). En la \@fig-montecarlo se muestra la convergencia de la estimación hacia el valor exacto.
+
+```{python}
+rng = np.random.default_rng(seed=42)
+N_total = 100_000
+limite = 3.0
+area_caja = (2 * limite)**2
+area_exacta = 6 * np.pi
+
+rx = rng.uniform(-limite, limite, N_total)
+ry = rng.uniform(-limite, limite, N_total)
+dentro = (13 * rx**2 + 10 * rx * ry + 13 * ry**2) <= 72
+
+n_pasos = np.arange(1, N_total + 1)
+area_estimada = area_caja * (np.cumsum(dentro) / n_pasos)
+error_relativo = np.abs(area_estimada[-1] - area_exacta) / area_exacta * 100
+
+print(f"Área exacta (6*pi):               {area_exacta:.6f}")
+print(f"Área estimada (N = {N_total:,}):   {area_estimada[-1]:.6f}")
+print(f"Error relativo final:             {error_relativo:.4f}%")
+
+fig, ax = plt.subplots(figsize=(8, 4.5))
+ax.plot(n_pasos, area_estimada, color="teal", lw=1.5, label="Estimación Monte Carlo")
+ax.axhline(area_exacta, color="red", ls="--", lw=1.5, label=rf"Área exacta ($6\pi \approx {area_exacta:.4f}$)")
+ax.set_xscale("log")
+ax.set_title("Convergencia del Área de la Elipse por Método de Monte Carlo")
+ax.set_xlabel("Número de puntos aleatorios ($N$)")
+ax.set_ylabel("Área estimada")
+ax.grid(True, alpha=0.3)
+ax.legend()
+plt.show()
+```
+
+> *Nota (Convergencia):* Al usar escala logarítmica en el eje $N$, se aprecia cómo las fluctuaciones iniciales se estabilizan conforme crece el número de muestras, aproximándose a $6\pi$. La rotación de $\theta = \frac{\pi}{4}$ tiene determinante $1$, por lo que el área de la elipse rotada coincide exactamente con la de su forma canónica.
+
+Como se observa en la **Figura 3**, con 𝑁 =100 000 puntos la estimación alcanza 18.824400 frente al valor exacto 6⁢𝜋 ≈18.849556, con un error relativo final del 0.1335%.
+
+### ESTIMACIÓN
+
+Cada punto $(x_i, y_i)$ generado de forma uniforme en $[-3, 3]^2$ se clasifica según cumpla o no la desigualdad:
+
+$13x_i^2 + 10x_i y_i + 13y_i^2 \le 72$
+
+La proporción de puntos que caen dentro de la elipse estima la razón $\frac{A_{\text{elipse}}}{A_{\text{caja}}}$, de modo que:
+
+$\hat{A} = A_{\text{caja}} \cdot \frac{\text{puntos dentro}}{N}$
+
+En la \@fig-montecarlo-puntos se muestra una muestra visual de los primeros $5\,000$ puntos para que el gráfico sea claro y no se sature de marcas.
+
+```{python}
+#| label: fig-montecarlo-puntos
+#| fig-cap: "Muestra de 5,000 puntos aleatorios en $[-3, 3]^2$: dentro de la elipse (azul) y fuera de ella (gris)."
+m = 5000
+
+fig, ax = plt.subplots(figsize=(6.5, 6.5))
+ax.scatter(rx[:m][dentro[:m]], ry[:m][dentro[:m]], s=8, color="#2563eb", alpha=0.85, label="Dentro de la elipse")
+ax.scatter(rx[:m][~dentro[:m]], ry[:m][~dentro[:m]], s=8, color="#cbd5e1", alpha=0.75, label="Fuera de la elipse")
+
+ax.axhline(0, color="gray", lw=0.7, ls="--")
+ax.axvline(0, color="gray", lw=0.7, ls="--")
+ax.set_aspect("equal")
+ax.set_xlim(-limite, limite)
+ax.set_ylim(-limite, limite)
+ax.set_title("Simulación de Monte Carlo: Puntos Dentro y Fuera de la Elipse")
+ax.set_xlabel("$x$")
+ax.set_ylabel("$y$")
+ax.grid(True, alpha=0.25)
+ax.legend(loc="lower right", fontsize=8.5)
+plt.show()
+```
+
+> *Nota (Estimación):* Graficar solo $m = 5\,000$ puntos evita que se tape la forma de la elipse, mientras que el cálculo de $\hat{A}$ aprovecha los $100\,000$ puntos completos. Para reducir el error estadístico alrededor de $10$ veces, el método de Monte Carlo requiere cerca de $100$ veces más muestras (convergencia del orden de $1/\sqrt{N}$).
+
+## VISUALIZACIÓN 3D
+
+Representamos la superficie cuadrática 𝑧 =13⁢𝑥2 +10⁢𝑥⁢𝑦 +13⁢𝑦2 −72 en una malla 90 ×90 sobre el intervalo \[−3.5,3.5\] en 𝑥 y 𝑦, junto con la curva de la elipse rotada en el plano 𝑧 =0.
+
+```{python}
+import plotly.graph_objects as go
+
+t = np.linspace(0, 2 * np.pi, 300)
+theta = np.pi / 4
+u_vals = 2.0 * np.cos(t)
+v_vals = 3.0 * np.sin(t)
+x_elipse = u_vals * np.cos(theta) - v_vals * np.sin(theta)
+y_elipse = u_vals * np.sin(theta) + v_vals * np.cos(theta)
+
+grid = np.linspace(-3.5, 3.5, 90)
+X, Y = np.meshgrid(grid, grid)
+Z = 13 * X**2 + 10 * X * Y + 13 * Y**2 - 72
+
+fig3d = go.Figure()
+
+fig3d.add_trace(go.Surface(
+    x=X, y=Y, z=Z,
+    colorscale="Viridis",
+    opacity=0.8,
+    name="Superficie z = f(x, y)"
+))
+```
+
+```{python}
+fig3d.add_trace(go.Surface(
+    x=X, y=Y, z=np.zeros_like(Z),
+    colorscale=[[0, "lightgray"], [1, "lightgray"]],
+    showscale=False,
+    opacity=0.4,
+    name="Plano z = 0"
+))
+```
+
+> *Nota* 𝑧 =0**:** `np.zeros_like(Z)` crea una matriz de ceros del mismo tamaño que `Z` para dibujar el plano horizontal 𝑧 =0 semitransparente; la intersección entre la superficie 𝑧 =𝑓⁡(𝑥,𝑦) y este plano corresponde precisamente a la elipse rotada.
+
+```{python}
+fig3d.add_trace(go.Scatter3d(
+    x=x_elipse, y=y_elipse, z=np.zeros_like(x_elipse),
+    mode="lines",
+    line=dict(color="red", width=6),
+    name="Curva de nivel z = 0"
+))
+```
+
+> *Nota sobre la curva de nivel*𝑧 =0**:** `go.Scatter3d` traza en rojo la elipse rotada sobre el plano horizontal 𝑧 =0 (con `np.zeros_like(x_elipse)`), marcando visualmente los puntos donde la superficie 𝑧 =13⁢𝑥2 +10⁢𝑥⁢𝑦 +13⁢𝑦2 −72 cruza por cero.
+
+```{python}
+fig3d.show()
+```
+
+> *Nota*: `fig3d.show()` renderiza y muestra la figura 3D interactiva de Plotly una vez agregados todos los trazos y configuraciones de diseño.
+
+```{python}
+
+#| label: fig-elipse-3d
+#| fig-cap: "Superficie $z = 13x^2 + 10xy + 13y^2 - 72$ y curva de nivel $z = 0$ (interactiva)."
+import numpy as np
+import plotly.graph_objects as go
+
+xs = np.linspace(-3.5, 3.5, 80)
+ys = np.linspace(-3.5, 3.5, 80)
+Xs, Ys = np.meshgrid(xs, ys)
+Zs = 13 * Xs**2 + 10 * Xs * Ys + 13 * Ys**2 - 72
+
+fig = go.Figure()
+
+fig.add_trace(go.Surface(
+    x=Xs, y=Ys, z=Zs,
+    contours={
+        "z": {
+            "show": True,
+            "start": 0,
+            "end": 0,
+            "size": 1,
+            "color": "crimson",
+            "width": 5
+        }
+    },
+    opacity=0.88,
+    name="Superficie z(x,y)"
+))
+
+fig.add_trace(go.Surface(
+    x=Xs, y=Ys, z=np.zeros_like(Zs),
+    showscale=False,
+    opacity=0.25,
+    name="Plano z = 0"
+))
+
+fig.update_layout(
+    title="La elipse como curva de nivel z = 0",
+    scene=dict(
+        xaxis_title="x",
+        yaxis_title="y",
+        zaxis_title="z"
+    ),
+    margin=dict(l=0, r=0, b=0, t=40)
+)
+
+fig.show()
+
+```
